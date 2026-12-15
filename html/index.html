@@ -2,83 +2,1355 @@
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<title>Fizika Testi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2a41">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a41'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%23f4a261' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%23f4a261' stroke-width='3' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%23f4a261' stroke-width='3' transform='rotate(120 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<!--SEO-->
+<!--ADSENSE-->
 <style>
-  body { font-family: Arial, sans-serif; margin: 30px; }
-  h1 { margin-bottom: 10px; }
-  .question { margin-bottom: 20px; }
-  button { padding: 10px 20px; margin-top: 20px; }
-  select { padding: 5px; margin-bottom: 20px; }
-  #result { margin-top: 20px; font-weight: bold; }
+:root{
+  --paper:#fbf8f3; --card:#ffffff; --ink:#1b2a41; --muted:#5b6472; --line:#e7e0d3;
+  --accent:#d9480f; --accent-d:#b13a09; --teal:#0b7285; --teal-l:#e3f4f7; --ok:#2b8a3e; --ok-l:#e6f6ea;
+  --bad:#c92a2a; --bad-l:#fdeaea; --warn-l:#fff4d6; --radius:12px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;-webkit-text-size-adjust:100%}
+a{color:var(--teal)}
+a:hover{color:var(--accent)}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;margin:0 0 .5em;color:var(--ink)}
+h1{font-size:clamp(1.8rem,4.5vw,2.7rem)}
+h2{font-size:1.5rem;margin-top:1.8em}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:0}
+
+/* Başlıq */
+.site-header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hbar{max-width:1120px;margin:0 auto;padding:.7rem 1.2rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.2px}
+.brand:hover{color:#fff}
+.brand svg{width:34px;height:34px;flex:none}
+.nav{margin-left:auto;display:flex;gap:.2rem;align-items:center}
+.nav a{color:#dbe3ee;text-decoration:none;padding:.5rem .85rem;border-radius:8px;font-size:.95rem}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a.active{background:var(--accent);color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer}
+
+/* Ümumi düzən */
+.wrap{max-width:1120px;margin:0 auto;padding:1.8rem 1.2rem 3rem;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:2.2rem;align-items:start}
+.wrap.single{grid-template-columns:minmax(0,1fr)}
+.narrow{max-width:760px}
+.wrap.single>.narrow-free{max-width:780px;width:100%;margin:0 auto}
+.page-title{margin-bottom:.3em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.75rem 1.4rem;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--accent-d);color:#fff}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.sec:hover{background:var(--ink);color:#fff}
+.btn.sm{padding:.4rem .8rem;font-size:.88rem;border-radius:8px}
+.btn.danger{background:var(--bad)}
+.btn.ghost{background:#eef1f5;color:var(--ink)}
+.btn.ghost:hover{background:#dfe5ec;color:var(--ink)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+/* Hero */
+.hero{background:var(--ink);color:#fff;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.hero-in{max-width:1120px;margin:0 auto;padding:3.2rem 1.2rem 3.4rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+.hero h1{color:#fff}
+.hero h1 em{font-style:normal;color:#f4a261}
+.hero .lead{color:#c9d3e0}
+.hero .btn.sec{color:#fff;border-color:#fff}
+.hero .btn.sec:hover{background:#fff;color:var(--ink)}
+.hero-art svg{width:100%;height:auto}
+.cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+
+/* Sinif kartları */
+.grid{display:grid;gap:1rem}
+.grid.g5{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.grid.g3{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.grade-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;transition:transform .15s,box-shadow .15s;border-top:5px solid var(--teal)}
+.grade-card:nth-child(2n){border-top-color:var(--accent)}
+.grade-card:nth-child(3n){border-top-color:#5f3dc4}
+.grade-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(27,42,65,.12);color:var(--ink)}
+.grade-card .n{font-family:var(--serif);font-size:2.3rem;line-height:1;font-weight:700}
+.grade-card .t{font-size:.88rem;color:var(--muted);margin-top:.5rem}
+.grade-card .c{font-size:.82rem;font-weight:600;color:var(--teal);margin-top:.6rem}
+.section{margin-top:2.6rem}
+.section>h2{margin-top:0}
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{position:relative;padding-top:2.6rem}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:.9rem;left:1.3rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.95rem}
+.step h3{margin-bottom:.3em}
+
+/* Məqalə kartları */
+.post{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;text-decoration:none;color:var(--ink)}
+.post:hover{border-color:var(--accent);color:var(--ink)}
+.post .tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);font-weight:700}
+.post h3{margin:.35em 0 .4em}
+.post p{font-size:.95rem;color:var(--muted);margin:0 0 .8rem;flex:1}
+.post .meta{font-size:.82rem;color:var(--muted)}
+
+/* Məqalə mətni */
+.prose{font-size:1.06rem}
+.prose h2{margin-top:1.6em}
+.prose ul,.prose ol{padding-left:1.3rem;margin:0 0 1em}
+.prose li{margin-bottom:.4em}
+.formula{background:var(--teal-l);border-left:4px solid var(--teal);padding:.7rem 1rem;border-radius:6px;font-family:"Cambria Math",Georgia,serif;font-size:1.15rem;margin:1rem 0;overflow-x:auto}
+.note{background:var(--warn-l);border-left:4px solid #f08c00;padding:.8rem 1rem;border-radius:6px;margin:1.2rem 0}
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:1rem}
+.crumbs a{color:var(--muted)}
+.byline{color:var(--muted);font-size:.9rem;margin-bottom:1.4rem}
+
+/* Cədvəl */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:.6rem .85rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3eee4;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.f{font-family:"Cambria Math",Georgia,serif;font-size:1.05rem;white-space:nowrap}
+
+/* Yan panel */
+.side{display:grid;gap:1.2rem;position:sticky;top:76px}
+.side h3{font-size:1rem;margin-bottom:.6em}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{border-top:1px solid var(--line)}
+.side li:first-child{border-top:0}
+.side li a{display:block;padding:.55rem 0;text-decoration:none;color:var(--ink);font-size:.95rem}
+.side li a:hover{color:var(--accent)}
+
+/* Reklam */
+.ad-wrap{margin:1.8rem 0;text-align:center;overflow:hidden}
+.ad-label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#98a1ad;margin-bottom:.25rem}
+.ad-wrap ins{display:block;min-height:0}
+
+/* Test */
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.pill{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1.15rem;font-size:1rem;font-family:inherit;cursor:pointer;color:var(--ink);font-weight:600}
+.pill:hover{border-color:var(--teal)}
+.pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+label.fl{display:block;font-weight:600;font-size:.92rem;margin:1rem 0 .35rem}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;padding:.65rem .8rem;border:1.5px solid #cfc8ba;border-radius:9px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,114,133,.18)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.chip{background:var(--teal-l);color:var(--teal);font-weight:600;border-radius:999px;padding:.2rem .8rem;font-size:.85rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.bar{height:8px;background:#e9e3d6;border-radius:99px;overflow:hidden;margin-bottom:1.2rem}
+.bar>i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.qtext{font-family:var(--serif);font-size:1.35rem;margin-bottom:1.1rem;line-height:1.4}
+.opt{display:flex;gap:.8rem;align-items:flex-start;padding:.8rem 1rem;border:2px solid var(--line);border-radius:10px;margin-bottom:.6rem;cursor:pointer;background:#fff;width:100%;text-align:left;font-family:inherit;font-size:1rem;color:var(--ink)}
+.opt:hover{border-color:var(--teal)}
+.opt .k{flex:none;width:1.8rem;height:1.8rem;border-radius:50%;border:2px solid #b9b19f;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)}
+.opt.sel .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.qnav{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
+.qnav button{width:2.1rem;height:2.1rem;border-radius:8px;border:1.5px solid #cfc8ba;background:#fff;cursor:pointer;font-weight:600;font-family:inherit;color:var(--ink)}
+.qnav button.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qnav button.cur{outline:3px solid var(--accent);outline-offset:1px}
+.qactions{display:flex;justify-content:space-between;gap:.8rem;margin-top:1.4rem;flex-wrap:wrap}
+
+/* Nəticə */
+.result-top{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),#ebe5d8 0);display:grid;place-items:center;flex:none}
+.ring span{width:106px;height:106px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:2rem;font-weight:700}
+.stats{display:flex;gap:.8rem;flex-wrap:wrap;margin:.8rem 0 0}
+.stat{padding:.4rem .9rem;border-radius:8px;font-weight:600;font-size:.95rem}
+.stat.ok{background:var(--ok-l);color:var(--ok)}
+.stat.bad{background:var(--bad-l);color:var(--bad)}
+.stat.skip{background:#eceff3;color:var(--muted)}
+.rv{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.rv li{border:1px solid var(--line);border-left-width:6px;border-radius:10px;background:#fff;padding:.9rem 1.1rem}
+.rv li.ok{border-left-color:var(--ok)}
+.rv li.bad{border-left-color:var(--bad)}
+.rv li.skip{border-left-color:#9aa3af}
+.rv .a{font-size:.95rem;margin-top:.4rem}
+.rv .e{font-size:.92rem;color:var(--muted);margin:.4rem 0 0;padding-top:.4rem;border-top:1px dashed var(--line)}
+.good{color:var(--ok);font-weight:600}
+.badc{color:var(--bad);font-weight:600}
+
+/* Poçt / alert */
+.alert{padding:.8rem 1rem;border-radius:9px;margin:1rem 0;font-size:.95rem}
+.alert.ok{background:var(--ok-l);color:#1b5e2b}
+.alert.err{background:var(--bad-l);color:#8a1c1c}
+.alert.warn{background:var(--warn-l);color:#6b4a00}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+
+/* Footer */
+.site-footer{background:var(--ink);color:#b9c4d3;margin-top:2rem;font-size:.93rem}
+.fin{max-width:1120px;margin:0 auto;padding:2.2rem 1.2rem 1.4rem;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:.95rem;font-family:var(--serif)}
+.site-footer a{color:#b9c4d3;text-decoration:none;display:block;padding:.2rem 0}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.copy{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:1rem;font-size:.85rem}
+
+/* Cookie */
+#cookie{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--accent);box-shadow:0 -4px 20px rgba(0,0,0,.12);padding:.9rem 1.2rem;display:none;z-index:80}
+#cookie .in{max-width:1120px;margin:0 auto;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-size:.92rem}
+#cookie p{margin:0;flex:1;min-width:240px}
+
+/* Toast */
+#toast{position:fixed;right:1rem;top:1rem;z-index:200;display:grid;gap:.5rem}
+.toast{background:var(--ink);color:#fff;padding:.7rem 1rem;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.95rem;max-width:340px}
+.toast.err{background:var(--bad)}
+.toast.ok{background:var(--ok)}
+
+/* Admin */
+.adm{max-width:1180px;margin:0 auto;padding:1.5rem 1.2rem 3rem;display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.6rem;align-items:start}
+.adm-nav{display:grid;gap:.3rem;position:sticky;top:76px}
+.adm-nav button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:.65rem .9rem;font-size:.97rem;cursor:pointer;font-family:inherit;color:var(--ink)}
+.adm-nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.adm-nav .badge{float:right;background:var(--accent);color:#fff;border-radius:99px;padding:0 .5rem;font-size:.78rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1.2rem}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem}
+.kpi b{display:block;font-family:var(--serif);font-size:2rem;line-height:1.1}
+.kpi span{color:var(--muted);font-size:.88rem}
+.gbar{display:grid;grid-template-columns:90px 1fr 40px;gap:.7rem;align-items:center;margin:.5rem 0;font-size:.92rem}
+.gbar i{display:block;height:12px;background:var(--teal);border-radius:99px}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:.45rem 0 .45rem 2rem;position:relative;border-bottom:1px dashed var(--line);font-size:.95rem}
+.check li::before{content:"✕";position:absolute;left:0;top:.45rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--bad-l);color:var(--bad);display:grid;place-items:center;font-size:.75rem;font-weight:700}
+.check li.ok::before{content:"✓";background:var(--ok-l);color:var(--ok)}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.toolbar input,.toolbar select{width:auto;min-width:150px}
+.toolbar .grow{flex:1;min-width:180px}
+.atbl td{font-size:.92rem}
+.atbl .q{max-width:420px}
+.pager{display:flex;gap:.6rem;align-items:center;justify-content:center;margin-top:1rem}
+dialog{border:0;border-radius:14px;padding:0;width:min(680px,94vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(15,23,35,.55)}
+.dlg-in{padding:1.4rem 1.5rem;max-height:92vh;overflow:auto}
+.optrow{display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem}
+.optrow input[type=radio]{width:1.15rem;height:1.15rem;flex:none;accent-color:var(--ok)}
+.switch{display:flex;gap:.6rem;align-items:center;font-weight:600}
+.switch input{width:1.2rem;height:1.2rem;accent-color:var(--teal)}
+.msg{border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.8rem;background:#fff}
+.msg .h{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-bottom:.4rem}
+.msg p{white-space:pre-wrap;margin:.3rem 0 .6rem}
+code.k{background:#eef1f5;padding:.1rem .4rem;border-radius:5px;font-size:.9em}
+.login{max-width:400px;margin:3rem auto}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  .side{position:static}
+  .hero-in{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .fin{grid-template-columns:1fr 1fr}
+  .adm{grid-template-columns:1fr}
+  .adm-nav{position:static;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .burger{display:block}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ink);flex-direction:column;align-items:stretch;padding:.5rem 1rem 1rem;margin:0}
+  .nav.open{display:flex}
+  .row2{grid-template-columns:1fr}
+  .fin{grid-template-columns:1fr}
+  .qtext{font-size:1.2rem}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#app">Əsas məzmuna keç</a>
 
-<h1>Fizika Testi</h1>
+<header class="site-header">
+  <div class="hbar">
+    <a class="brand" href="/" data-link aria-label="Ana səhifə">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#f4a261" stroke-width="3"><ellipse cx="32" cy="32" rx="25" ry="10"/><ellipse cx="32" cy="32" rx="25" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="25" ry="10" transform="rotate(120 32 32)"/></g><circle cx="32" cy="32" r="5" fill="#fff"/></svg>
+      <span id="brandName">FizikaTest</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menyu" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav" aria-label="Əsas menyu">
+      <a href="/" data-link data-nav="">Ana səhifə</a>
+      <a href="/testler" data-link data-nav="testler">Testlər</a>
+      <a href="/meqaleler" data-link data-nav="meqaleler">Məqalələr</a>
+      <a href="/dusturlar" data-link data-nav="dusturlar">Düsturlar</a>
+      <a href="/haqqimizda" data-link data-nav="haqqimizda">Haqqımızda</a>
+      <a href="/elaqe" data-link data-nav="elaqe">Əlaqə</a>
+    </nav>
+  </div>
+</header>
 
-<label for="classSelect">Sinifi seçin:</label>
-<select id="classSelect">
-  <option value="sinif7_fizika.json">7-ci sinif</option>
-  <option value="sinif8_fizika.json">8-ci sinif</option>
-  <option value="sinif9_fizika.json">9-cu sinif</option>
-  <option value="sinif10_fizika.json">10-cu sinif</option>
-  <option value="sinif11_fizika.json">11-ci sinif</option>
-</select>
+<main id="app" tabindex="-1">
+  <div class="wrap single"><p class="muted">Yüklənir…</p></div>
+  <noscript>
+    <div class="wrap single narrow">
+      <h1>Fizika testləri</h1>
+      <p>Bu sayt 7-11-ci siniflər üçün onlayn fizika testləri, düsturlar cədvəli və izahlı məqalələr təqdim edir. Testlərin işləməsi üçün brauzerdə JavaScript aktiv olmalıdır.</p>
+    </div>
+  </noscript>
+</main>
 
-<div id="quiz"></div>
-<button id="submitBtn">Bitir</button>
-<div id="result"></div>
+<footer class="site-footer">
+  <div class="fin">
+    <div>
+      <h4 id="footName">FizikaTest</h4>
+      <p>7-ci sinifdən 11-ci sinfə qədər şagirdlər üçün pulsuz onlayn fizika testləri, düsturlar və izahlı məqalələr.</p>
+    </div>
+    <div>
+      <h4>Bölmələr</h4>
+      <a href="/testler" data-link>Testlər</a>
+      <a href="/meqaleler" data-link>Məqalələr</a>
+      <a href="/dusturlar" data-link>Düsturlar cədvəli</a>
+    </div>
+    <div>
+      <h4>Məlumat</h4>
+      <a href="/haqqimizda" data-link>Haqqımızda</a>
+      <a href="/elaqe" data-link>Əlaqə</a>
+      <a href="/mexfiyyet-siyaseti" data-link>Məxfilik siyasəti</a>
+      <a href="/istifade-sertleri" data-link>İstifadə şərtləri</a>
+    </div>
+  </div>
+  <div class="copy">© <span id="yr"></span> <span id="copyName">FizikaTest</span>. Bütün hüquqlar qorunur.</div>
+</footer>
+
+<div id="cookie" role="dialog" aria-label="Cookie bildirişi">
+  <div class="in">
+    <p>Bu sayt işləməsi, nəticələrin brauzerdə saxlanması və reklamların göstərilməsi üçün cookie və oxşar texnologiyalardan istifadə edir. Reklam tərəfdaşları (Google daxil olmaqla) öz cookie-lərindən istifadə edə bilər. Ətraflı: <a href="/mexfiyyet-siyaseti" data-link>Məxfilik siyasəti</a>.</p>
+    <button class="btn sm" id="cookieOk">Anladım</button>
+  </div>
+</div>
+<div id="toast" aria-live="polite"></div>
 
 <script>
-let currentData = [];
+(function () {
+'use strict';
 
-function loadQuiz(filename) {
-  fetch(filename)
-    .then(response => response.json())
-    .then(data => {
-      currentData = data;
-      const quizDiv = document.getElementById('quiz');
-      quizDiv.innerHTML = ''; // əvvəlki sualları sil
-      data.forEach((q, index) => {
-        const div = document.createElement('div');
-        div.classList.add('question');
-        div.innerHTML = `<p>${index + 1}. ${q.question}</p>` +
-          q.options.map(opt =>
-            `<label><input type="radio" name="q${index}" value="${opt}"> ${opt}</label><br>`
-          ).join('');
-        quizDiv.appendChild(div);
-      });
-      document.getElementById('result').innerHTML = '';
-    })
-    .catch(err => {
-      console.error("Sual faylı yüklənmədi:", err);
-    });
+/* ────────────────────────────────────────────────────────────
+   Konfiqurasiya – server tərəfindən (admin paneldəki ayarlardan) doldurulur
+   ──────────────────────────────────────────────────────────── */
+var DEFAULT_CFG = {
+  siteName: 'FizikaTest', contactEmail: '', adsEnabled: false, adsClient: '',
+  slots: { top: '', content: '', sidebar: '', bottom: '' }, origin: location.origin
+};
+var CFG = Object.assign({}, DEFAULT_CFG, null/*__SITE_CONFIG__*/);
+
+var app = document.getElementById('app');
+var token = 0; // köhnə asinxron render-ləri ləğv etmək üçün
+
+/* ───────────── Kiçik köməkçilər ───────────── */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+async function api(url, opts) {
+  var o = Object.assign({ headers: {} }, opts || {});
+  if (o.body && typeof o.body !== 'string') {
+    o.body = JSON.stringify(o.body);
+    o.headers['Content-Type'] = 'application/json';
+  }
+  var res = await fetch(url, o);
+  var data = null;
+  try { data = await res.json(); } catch (e) { /* boş cavab */ }
+  if (!res.ok) {
+    var err = new Error((data && data.error) || 'Xəta baş verdi. Bir az sonra yenidən cəhd edin.');
+    err.status = res.status;
+    throw err;
+  }
+  return data;
 }
 
-// Başlanğıcda 7-ci sinif testi yüklə
-loadQuiz(document.getElementById('classSelect').value);
+function toast(msg, type) {
+  var el = document.createElement('div');
+  el.className = 'toast ' + (type || '');
+  el.textContent = msg;
+  $('#toast').appendChild(el);
+  setTimeout(function () { el.remove(); }, 4200);
+}
 
-// Sinif seçimi dəyişəndə yeni sualları yüklə
-document.getElementById('classSelect').addEventListener('change', (e) => {
-  loadQuiz(e.target.value);
-});
+function fmtTime(sec) {
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function fmtDate(d) {
+  try { return new Date(d).toLocaleString('az-AZ', { dateStyle: 'medium', timeStyle: 'short' }); }
+  catch (e) { return String(d); }
+}
+function gradeName(g) {
+  var n = Number(g);
+  if (n === 6) return '6-cı sinif';
+  if (n === 9) return '9-cu sinif';
+  if (n === 10) return '10-cu sinif';
+  return n + '-ci sinif';
+}
 
-// Testi bitir düyməsi
-document.getElementById('submitBtn').addEventListener('click', () => {
-  let correct = 0;
-  let wrong = 0;
-  currentData.forEach((q, index) => {
-    const answer = document.querySelector(`input[name="q${index}"]:checked`);
-    if(answer && answer.value === q.correctAnswer) correct++;
-    else wrong++;
+/* ───────────── Reklam yerləşimi ─────────────
+   Reklam yalnız admin paneldə AdSense ID və blok ID-ləri daxil ediləndə görünür.
+   Boş qalan yerlərdə heç bir boş qutu göstərilmir. */
+function ad(kind) {
+  if (!CFG.adsEnabled || !CFG.adsClient) return '';
+  var slot = CFG.slots && CFG.slots[kind];
+  if (!slot) return '';
+  return '<div class="ad-wrap" aria-label="Reklam"><span class="ad-label">Reklam</span>' +
+    '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(CFG.adsClient) + '" data-ad-slot="' + esc(slot) +
+    '" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';
+}
+function activateAds() {
+  if (!CFG.adsEnabled) return;
+  $$('ins.adsbygoogle:not([data-done])').forEach(function (el) {
+    el.setAttribute('data-done', '1');
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* reklam bloklanıb */ }
   });
-  document.getElementById('result').innerHTML = `
-    <h2>Nəticə</h2>
-    <p>Düz: ${correct}</p>
-    <p>Səhv: ${wrong}</p>
-  `;
-});
-</script>
+}
 
+/* ───────────── Məzmun: məqalələr ───────────── */
+var ARTICLES = [
+  {
+    slug: 'nyuton-qanunlari', tag: 'Mexanika', grade: 9, read: 6, date: '2026-01-12',
+    title: 'Nyutonun üç qanunu: gündəlik həyatdan nümunələrlə',
+    desc: 'Ətalət, F = ma və təsir – əks-təsir qanunu sadə dildə, məktəb məsələləri və tipik səhvlərlə.',
+    body: [
+      '<p>İsaak Nyuton 1687-ci ildə nəşr etdiyi məşhur kitabında mexanikanın üç əsas qanununu formalaşdırdı. Bu qanunlar 300 ildən çoxdur ki, avtomobilin necə sürətləndiyini, raketin necə uçduğunu və niyə kəskin əyriləri yüksək sürətlə keçmək təhlükəli olduğunu izah edir. 9-cu sinifdə bu qanunlar dinamika bölməsinin əsasını təşkil edir.</p>',
+      '<h2>Birinci qanun: ətalət</h2><p>Cismə heç bir qüvvə təsir etmirsə və ya təsir edən qüvvələr bir-birini tarazlaşdırırsa, cisim ya sükunətdə qalır, ya da bərabərsürətli düzxətli hərəkətini davam etdirir. Avtobus birdən əyləc edəndə irəli əyilməyimizin səbəbi budur: avtobus yavaşlayır, bədənimiz isə əvvəlki sürətini saxlamağa çalışır.</p><p>Burada vacib bir məqam var: sabit sürətlə hərəkət etmək üçün qüvvə lazım deyil. Qüvvə yalnız sürəti dəyişmək üçün lazımdır. Gündəlik həyatda cisimlər tez dayanır, çünki sürtünmə qüvvəsi onlara təsir edir.</p>',
+      '<h2>İkinci qanun: F = m · a</h2><div class="formula">a = F / m &nbsp;&nbsp;yəni&nbsp;&nbsp; F = m · a</div><p>Təcil təsir edən qüvvə ilə düz, cismin kütləsi ilə tərs mütənasibdir. Eyni qüvvə ilə boş alış-veriş arabasını da, yüklənmiş arabanı da itələsəniz, boş araba daha tez sürətlənəcək.</p><p><b>Məsələ.</b> Kütləsi 1200 kq olan avtomobil 3 m/s² təcillə hərəkət etməlidir. Mühərrikin yaratmalı olduğu qüvvə nə qədərdir?<br>F = m·a = 1200 · 3 = 3600 N.</p>',
+      '<h2>Üçüncü qanun: təsir və əks-təsir</h2><p>Bir cisim digərinə hansı qüvvə ilə təsir edirsə, ikinci cisim də birinciyə modulca eyni, istiqamətcə əks qüvvə ilə təsir edir. Üzgüçü divardan itələnəndə irəli gedir, raket qazları aşağı atanda yuxarı qalxır, çünki qazlar da raketi itələyir.</p>',
+      '<h2>Ən çox rast gəlinən səhvlər</h2><ul><li><b>«Təsir və əks-təsir bir-birini tarazlaşdırır.»</b> Xeyr, çünki onlar müxtəlif cisimlərə tətbiq olunur. Tarazlaşma yalnız eyni cismə təsir edən qüvvələr üçün mümkündür.</li><li><b>«Qüvvə sürəti yaradır.»</b> Qüvvə təcil yaradır, yəni sürəti dəyişir.</li><li><b>«Sükunətdə olan cismə qüvvə təsir etmir.»</b> Edir, sadəcə qüvvələrin cəmi sıfırdır (məsələn, çəki qüvvəsi və dayağın reaksiya qüvvəsi).</li></ul><div class="note"><b>Məsləhət:</b> dinamika məsələsini həll edərkən əvvəlcə cismə təsir edən bütün qüvvələri çertyojda oxlarla göstərin, yalnız sonra tənliyi yazın.</div>'
+    ]
+  },
+  {
+    slug: 'om-qanunu-elektrik-dovresi', tag: 'Elektrik', grade: 8, read: 6, date: '2026-01-26',
+    title: 'Om qanunu və sadə elektrik dövrəsi',
+    desc: 'Cərəyan, gərginlik və müqavimət arasındakı əlaqə; ardıcıl və paralel birləşmə; elektrik gücü.',
+    body: [
+      '<p>Elektrik dövrəsi dörd əsas hissədən ibarətdir: cərəyan mənbəyi (batareya, rozetka), istehlakçı (lampa, rezistor), açar və birləşdirici naqillər. Dövrə qapalı olanda yüklü hissəciklər nizamlı hərəkət edir – bu hərəkət elektrik cərəyanıdır.</p>',
+      '<h2>Üç əsas kəmiyyət</h2><p>Suyun boruda axmasını təsəvvür edin. <b>Cərəyan şiddəti (I)</b> borudan saniyədə keçən suyun miqdarına, <b>gərginlik (U)</b> suyu itələyən təzyiqə, <b>müqavimət (R)</b> isə borunun darlığına oxşayır. Vahidləri: ampert (A), volt (V) və om (Om).</p><div class="formula">I = U / R</div><p>Gərginlik artanda cərəyan artır, müqavimət artanda cərəyan azalır. <b>Məsələ:</b> 12 V-luq mənbəyə 4 Om-luq rezistor qoşulub. I = 12 / 4 = 3 A.</p>',
+      '<h2>Ardıcıl və paralel birləşmə</h2><p>Ardıcıl birləşmədə cərəyan hamı üçün eynidir, müqavimətlər toplanır:</p><div class="formula">R = R₁ + R₂</div><p>Paralel birləşmədə gərginlik hamı üçün eynidir, tərs qiymətlər toplanır:</p><div class="formula">1/R = 1/R₁ + 1/R₂</div><p>Məsələn, 6 Om və 3 Om-luq rezistorlar ardıcıl qoşulsa, ümumi müqavimət 9 Om olur. Paralel qoşulsa: 1/R = 1/6 + 1/3 = 1/2, yəni R = 2 Om. Diqqət edin: paralel birləşmədə ümumi müqavimət həmişə ən kiçik müqavimətdən də kiçik olur.</p>',
+      '<h2>Elektrik gücü və enerji</h2><div class="formula">P = U · I</div><p>220 V gərginlikdə 2 A cərəyan çəkən çaydanın gücü 440 Vt-dır. Evdə elektrik enerjisi kilovat-saatla hesablanır: gücü 2 kVt olan cihaz yarım saat işləsə, 1 kVt·saat enerji sərf edir.</p>',
+      '<h2>Ölçü cihazları</h2><ul><li><b>Ampermetr</b> cərəyanı ölçür və dövrəyə <b>ardıcıl</b> qoşulur.</li><li><b>Voltmetr</b> gərginliyi ölçür və ölçülən hissəyə <b>paralel</b> qoşulur.</li></ul><div class="note"><b>Təhlükəsizlik:</b> yaş əllə elektrik cihazlarına toxunmayın və şəhər şəbəkəsinə qoşulmuş naqilləri heç vaxt təcrübə üçün istifadə etməyin. Təcrübələr üçün yalnız batareya kimi aşağı gərginlikli mənbələrdən istifadə edin.</div>'
+    ]
+  },
+  {
+    slug: 'arximed-quvvesi', tag: 'Mayelər', grade: 7, read: 5, date: '2026-02-04',
+    title: 'Arximed qüvvəsi: polad gəmilər niyə batmır?',
+    desc: 'Üzmə şərti, Arximed qanunu və gəmilərin suyun üzərində qalmasının fiziki izahı.',
+    body: [
+      '<p>Rəvayətə görə, qədim yunan alimi Arximed vannaya girəndə suyun səviyyəsinin qalxdığını görüb məşhur kəşfini etmişdir. Bu hekayənin dəqiqliyi mübahisəlidir, amma onun adını daşıyan qanun bu gün də gəmiqayırmadan sualtı qayıqlara qədər hər yerdə istifadə olunur.</p>',
+      '<h2>Arximed qanunu</h2><p>Mayeyə (və ya qaza) batırılmış cismə yuxarı yönəlmiş qüvvə təsir edir. Bu qüvvə cismin sıxışdırıb çıxardığı mayenin çəkisinə bərabərdir:</p><div class="formula">F<sub>A</sub> = ρ<sub>maye</sub> · g · V</div><p>Burada ρ – mayenin sıxlığı, V – cismin mayeyə batmış hissəsinin həcmi, g ≈ 10 m/s². Qüvvə cismin kütləsindən yox, məhz mayenin sıxlığından və batan həcmdən asılıdır.</p><p><b>Məsələ.</b> Həcmi 0,002 m³ olan cisim tam suya (ρ = 1000 kq/m³) batırılıb. F<sub>A</sub> = 1000 · 10 · 0,002 = 20 N.</p>',
+      '<h2>Üzmə şərti</h2><ul><li>Cismin orta sıxlığı mayenin sıxlığından <b>kiçikdirsə</b> – cisim üzür.</li><li>Sıxlıqlar <b>bərabərdirsə</b> – cisim mayenin içində asılı qalır.</li><li>Cismin sıxlığı <b>böyükdürsə</b> – cisim batır.</li></ul>',
+      '<h2>Polad gəmi nə üçün batmır?</h2><p>Polad suyun sıxlığından təxminən 7,8 dəfə sıxdır, buna görə polad parçası suda dərhal batır. Lakin gəminin gövdəsi içi boş qab formasındadır. Gəminin orta sıxlığı (polad + içindəki hava + yük) 1000 kq/m³-dən kiçik olur və gəmi o qədər su sıxışdırıb çıxarır ki, Arximed qüvvəsi onun çəkisini tarazlaşdırır. Gəmi yüklənəndə daha dərinə batır, çünki çəki artır və tarazlıq üçün daha çox su sıxışdırılmalıdır.</p>',
+      '<h2>Gündəlik həyatda tətbiqi</h2><ul><li><b>Sualtı qayıq</b> ballast çənlərini su ilə doldurub orta sıxlığını artırır və dərinə enir, havanı üfürüb yenidən yuxarı qalxır.</li><li><b>Duzlu suda</b> sıxlıq daha yüksək olduğundan üzmək asandır. Ölü dənizdə insan demək olar ki, batmır.</li><li><b>Hidrometr</b> cihazı mayenin sıxlığını bu qanunla ölçür.</li></ul>'
+    ]
+  },
+  {
+    slug: 'istilik-oturulmesi', tag: 'İstilik', grade: 8, read: 5, date: '2026-02-18',
+    title: 'İstilik necə ötürülür: istilikkeçirmə, konveksiya, şüalanma',
+    desc: 'İstilik ötürülməsinin üç üsulu, termosun işləmə prinsipi və Q = cmΔt düsturu ilə məsələ.',
+    body: [
+      '<p>İstilik həmişə isti cisimdən soyuq cismə doğru ötürülür. Bunun üç fərqli üsulu var və gündəlik həyatda çox vaxt üçü eyni anda baş verir.</p>',
+      '<h2>1. İstilikkeçirmə</h2><p>İstilik maddənin özü vasitəsilə, hissəciklərin toqquşması ilə ötürülür. Metal qaşığın bir ucunu isti çaya salsanız, bir azdan o biri ucu da qızır. Metallar istiliyi yaxşı keçirir, taxta, plastik və xüsusilə hava isə pis keçirir. Qış paltarı bədən istiliyini məhz paltarın liflərində saxlanan hava təbəqəsi sayəsində qoruyur.</p>',
+      '<h2>2. Konveksiya</h2><p>Maye və qazlarda istilik qızmış təbəqələrin yuxarı qalxıb soyuq təbəqələrin aşağı enməsi ilə ötürülür. Radiator otağın aşağı hissəsini qızdırır, isti hava yuxarı qalxır, soyuyan hava aşağı enir və dövran yaranır. Küləklər və dəniz meltəmləri də konveksiyanın nəticəsidir.</p>',
+      '<h2>3. Şüalanma</h2><p>İstilik elektromaqnit dalğaları ilə də ötürülə bilər və bunun üçün heç bir maddi mühit lazım deyil. Günəşin enerjisi bizə boşluq vasitəsilə məhz bu yolla çatır. Tünd rəngli cisimlər şüanı daha çox udur, ona görə yayda qara geyim ağdan tez qızır.</p>',
+      '<h2>Termos necə işləyir?</h2><p>Termosun divarları arasında hava çıxarılıb (vakuum yaradılıb), bu da istilikkeçirməni və konveksiyanı demək olar ki, aradan qaldırır. Daxili səth güzgü kimi parlaqdır və şüalanmanı geri əks etdirir. Üç yolun hamısı bağlandığı üçün çay uzun müddət isti qalır.</p>',
+      '<h2>İstilik miqdarının hesablanması</h2><div class="formula">Q = c · m · Δt</div><p><b>Məsələ.</b> 2 kq suyu 20 °C-dən 70 °C-yə qədər qızdırmaq üçün nə qədər istilik lazımdır? Suyun xüsusi istilik tutumu c = 4200 C/(kq·°C).<br>Q = 4200 · 2 · 50 = 420 000 C = 420 kC.</p>'
+    ]
+  },
+  {
+    slug: 'fizika-imtahanina-hazirliq', tag: 'Hazırlıq', grade: 11, read: 6, date: '2026-03-02',
+    title: 'Fizikadan imtahana necə hazırlaşmalı: 7 praktik məsləhət',
+    desc: 'Düsturları əzbərləmədən anlamaq, məsələ həlli qaydası, səhvlər dəftəri və test məşqi haqqında.',
+    body: [
+      '<p>Fizika şagirdlərin çoxunu qorxudur, çünki onu oxumaqla yox, məsələ həll etməklə öyrənmək lazımdır. Aşağıdakı məsləhətlər həm 9-cu sinif buraxılış, həm də 11-ci sinif qəbul imtahanlarına hazırlığa kömək edə bilər.</p>',
+      '<h2>1. Düsturu əzbərləməyin, mənasını anlayın</h2><p>«F = ma»-nı əzbər bilmək kifayət deyil. Qüvvə artanda təcilin niyə artdığını, kütlə artanda niyə azaldığını izah edə bilirsinizsə, düsturu heç vaxt unutmazsınız və yeni tip məsələlərdən qorxmazsınız.</p>',
+      '<h2>2. Hər məsələni eyni qaydada həll edin</h2><ol><li>Qısa şərti yazın: <i>verilir</i> və <i>tapmalı</i>.</li><li>Bütün kəmiyyətləri SI vahidlərinə çevirin (km/saat → m/s, qram → kq, sm → m).</li><li>Mümkünsə şəkil və ya çertyoj çəkin.</li><li>Əvvəl düsturu hərflərlə həll edin, sonra rəqəmləri yerinə qoyun.</li><li>Cavabın vahidini yazın.</li></ol>',
+      '<h2>3. Səhvlər dəftəri tutun</h2><p>Hər səhv cavabı qeyd edin: sual nə idi, siz nə seçdiniz, düzgün cavab nədir və niyə. Bir həftədən sonra bu dəftərə baxın. Çox vaxt eyni 4-5 səhvi təkrar etdiyinizi görəcəksiniz. Saytımızdakı testlərin sonunda hər sualın izahı göstərilir – səhv etdiyiniz suallardan başlayın.</p>',
+      '<h2>4. Az, amma hər gün</h2><p>Həftədə bir dəfə 5 saat oturmaqdan, hər gün 30-40 dəqiqə məşq etmək daha səmərəlidir. Beyin məlumatı təkrar olunduqca uzunmüddətli yaddaşa köçürür.</p>',
+      '<h2>5. Testləri vaxta qarşı həll edin</h2><p>Real imtahanda vaxt məhduddur. Hər sual üçün orta 1-1,5 dəqiqə ayırmağı öyrənin. Çətin sualda ilişmisinizsə, keçin və axırda qayıdın.</p>',
+      '<h2>6. Cavabın məntiqini yoxlayın</h2><p>Hesabladığınız cavab real görünürmü? Avtomobilin sürəti 3·10⁸ m/s çıxırsa, harada isə səhv var. Yoxlama vərdişi imtahanda çox bal qazandırır.</p>',
+      '<h2>7. Mövzuları ardıcıl keçin</h2><p>Fizika pillələrlə qurulur: kinematikanı bilmədən dinamikaya, dinamikanı bilmədən enerjiyə keçmək çətindir. Zəif olduğunuz mövzuya qayıtmaqdan çəkinməyin.</p><div class="note"><b>Nəticə:</b> uğurun sirri istedaddan çox sistemli məşqdədir. <a href="/testler" data-link>Testlər</a> bölməsindən sinfinizi seçib bu gün başlayın.</div>'
+    ]
+  }
+];
+function articleBySlug(s) { return ARTICLES.filter(function (a) { return a.slug === s; })[0]; }
+
+/* ───────────── Məzmun: düsturlar ───────────── */
+var FORMULAS = {
+  7: [
+    ['v = s / t', 'Bərabərsürətli hərəkətdə sürət', 'm/s'],
+    ['ρ = m / V', 'Sıxlıq', 'kq/m³'],
+    ['F = m · g', 'Ağırlıq (çəki) qüvvəsi', 'N'],
+    ['p = F / S', 'Təzyiq', 'Pa'],
+    ['p = ρ · g · h', 'Mayenin dərinlikdəki təzyiqi', 'Pa'],
+    ['F_A = ρ · g · V', 'Arximed qüvvəsi', 'N'],
+    ['A = F · s', 'Mexaniki iş', 'C'],
+    ['N = A / t', 'Güc', 'Vt'],
+    ['η = A_faydalı / A_sərf · 100%', 'Faydalı iş əmsalı (FİƏ)', '%']
+  ],
+  8: [
+    ['Q = c · m · Δt', 'Qızma və soyuma zamanı istilik miqdarı', 'C'],
+    ['Q = λ · m', 'Ərimə (kristallaşma) istiliyi', 'C'],
+    ['Q = L · m', 'Buxarlanma (kondensasiya) istiliyi', 'C'],
+    ['I = q / t', 'Cərəyan şiddəti', 'A'],
+    ['I = U / R', 'Dövrə hissəsi üçün Om qanunu', 'A'],
+    ['R = ρ · l / S', 'Naqilin müqaviməti', 'Om'],
+    ['P = U · I', 'Elektrik cərəyanının gücü', 'Vt'],
+    ['Q = I² · R · t', 'Coul–Lens qanunu', 'C']
+  ],
+  9: [
+    ['v = v₀ + a · t', 'Bərabərtəcilli hərəkətdə sürət', 'm/s'],
+    ['s = v₀t + at²/2', 'Bərabərtəcilli hərəkətdə yol', 'm'],
+    ['F = m · a', 'Nyutonun II qanunu', 'N'],
+    ['F = G · m₁m₂ / r²', 'Ümumdünya cazibə qanunu', 'N'],
+    ['p = m · v', 'Cismin impulsu', 'kq·m/s'],
+    ['a = v² / R', 'Mərkəzəqaçma (normal) təcil', 'm/s²'],
+    ['T = 1 / ν', 'Rəqs periodu ilə tezlik', 'san'],
+    ['v = λ · ν', 'Dalğanın sürəti', 'm/s'],
+    ['T = 2π√(l / g)', 'Riyazi rəqqasın periodu', 'san']
+  ],
+  10: [
+    ['s = v₀t + at²/2', 'Bərabərdəyişən hərəkətdə yol', 'm'],
+    ['F = k · x', 'Huk qanunu (elastiklik qüvvəsi)', 'N'],
+    ['E_k = mv² / 2', 'Kinetik enerji', 'C'],
+    ['E_p = m · g · h', 'Potensial enerji', 'C'],
+    ['pV = νRT', 'İdeal qazın hal tənliyi', '–'],
+    ['p = n · k · T', 'Qazın təzyiqi (MKN)', 'Pa'],
+    ['Q = ΔU + A', 'Termodinamikanın I qanunu', 'C'],
+    ['F = k · q₁q₂ / r²', 'Kulon qanunu', 'N'],
+    ['C = q / U', 'Elektrik tutumu', 'F']
+  ],
+  11: [
+    ['Φ = B · S · cos α', 'Maqnit seli', 'Vb'],
+    ['ε = −ΔΦ / Δt', 'Faradey induksiya qanunu', 'V'],
+    ['F = B · I · l · sin α', 'Amper qüvvəsi', 'N'],
+    ['T = 2π√(LC)', 'Rəqs konturunun periodu (Tomson)', 'san'],
+    ['n = c / v', 'Mütləq sındırma əmsalı', '–'],
+    ['hν = A + E_k', 'Eynşteynin fotoeffekt tənliyi', 'C'],
+    ['λ = h / (m · v)', 'De-Broyl dalğa uzunluğu', 'm'],
+    ['N = N₀ · 2^(−t/T½)', 'Radioaktiv parçalanma qanunu', '–'],
+    ['E = m · c²', 'Kütlə və enerji əlaqəsi', 'C']
+  ]
+};
+
+var GRADE_INFO = {
+  7: 'Mexaniki hərəkət, sıxlıq, qüvvə, təzyiq, Arximed qüvvəsi, iş və güc',
+  8: 'İstilik hadisələri, elektrik yükü, cərəyan, Om qanunu',
+  9: 'Dinamika, kinematika, impuls, cazibə, rəqslər və dalğalar',
+  10: 'Kinematika, enerji, molekulyar fizika, termodinamika, elektrostatika',
+  11: 'Elektromaqnit induksiyası, optika, kvant fizikası, atom nüvəsi'
+};
+
+/* ───────────── Səhifə qabığı ───────────── */
+function sidebar() {
+  var list = ARTICLES.slice(0, 5).map(function (a) {
+    return '<li><a href="/meqale/' + a.slug + '" data-link>' + esc(a.title) + '</a></li>';
+  }).join('');
+  var grades = [7, 8, 9, 10, 11].map(function (g) {
+    return '<li><a href="/testler" data-link data-quick-grade="' + g + '">' + gradeName(g) + ' testləri</a></li>';
+  }).join('');
+  return '<aside class="side" aria-label="Yan panel">' +
+    ad('sidebar') +
+    '<div class="card"><h3>Test həll et</h3><ul>' + grades + '</ul></div>' +
+    '<div class="card"><h3>Faydalı məqalələr</h3><ul>' + list + '</ul></div>' +
+    '</aside>';
+}
+function page(html, withSide) {
+  return '<div class="wrap' + (withSide ? '' : ' single') + '"><div class="' + (withSide ? '' : 'narrow-free') + '">' + html + '</div>' + (withSide ? sidebar() : '') + '</div>';
+}
+
+function setMeta(title, desc) {
+  document.title = title + ' | ' + CFG.siteName;
+  var m = $('meta[name="description"]');
+  if (m && desc) m.setAttribute('content', desc);
+}
+
+/* ───────────── Marşrutlaşdırma ───────────── */
+function currentPath() {
+  return (location.pathname.replace(/\/+$/, '') || '/');
+}
+function go(path) {
+  if (path === location.pathname + location.search) { render(); return; }
+  history.pushState({}, '', path);
+  render();
+}
+
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-link]');
+  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+    e.preventDefault();
+    var g = a.getAttribute('data-quick-grade');
+    if (g) { T.grade = Number(g); T.topic = ''; T.phase = 'pick'; }
+    else if (a.getAttribute('href') === '/testler' && T.phase === 'done') T.phase = 'pick';
+    $('#nav').classList.remove('open');
+    go(a.getAttribute('href'));
+    return;
+  }
+  var act = e.target.closest && e.target.closest('[data-act]');
+  if (act) {
+    var name = act.getAttribute('data-act');
+    if (ACTIONS[name]) ACTIONS[name](act, e);
+  }
+});
+document.addEventListener('change', function (e) {
+  var f = e.target.closest && e.target.closest('[data-change]');
+  if (f && ACTIONS[f.getAttribute('data-change')]) ACTIONS[f.getAttribute('data-change')](f, e);
+});
+document.addEventListener('submit', function (e) {
+  var f = e.target.closest && e.target.closest('form[data-submit]');
+  if (f) {
+    e.preventDefault();
+    var name = f.getAttribute('data-submit');
+    if (ACTIONS[name]) ACTIONS[name](f, e);
+  }
+});
+window.addEventListener('popstate', render);
+
+$('#burger').addEventListener('click', function () {
+  var open = $('#nav').classList.toggle('open');
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+var ACTIONS = {};
+
+function render() {
+  var my = ++token;
+  stopTimer();
+  var path = currentPath();
+  var seg = path.split('/').filter(Boolean);
+  var key = seg[0] || '';
+
+  $$('#nav a').forEach(function (a) {
+    var k = a.getAttribute('data-nav');
+    var active = k === key || (k === 'meqaleler' && key === 'meqale');
+    a.classList.toggle('active', active);
+    if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+
+  var p;
+  if (key === '') p = viewHome(my);
+  else if (key === 'testler') p = viewTests(my);
+  else if (key === 'meqaleler') p = viewArticles();
+  else if (key === 'meqale') p = viewArticle(seg[1]);
+  else if (key === 'dusturlar') p = viewFormulas();
+  else if (key === 'haqqimizda') p = viewAbout();
+  else if (key === 'elaqe') p = viewContact();
+  else if (key === 'mexfiyyet-siyaseti') p = viewPrivacy();
+  else if (key === 'istifade-sertleri') p = viewTerms();
+  else if (key === 'admin') p = viewAdmin(my);
+  else p = view404();
+
+  Promise.resolve(p).then(function () {
+    if (my !== token) return;
+    activateAds();
+    window.scrollTo(0, 0);
+  });
+}
+
+function view404() {
+  setMeta('Səhifə tapılmadı', '');
+  app.innerHTML = page('<h1>Səhifə tapılmadı</h1><p class="lead">Axtardığınız ünvan mövcud deyil və ya köçürülüb.</p><p><a class="btn" href="/" data-link>Ana səhifəyə qayıt</a></p>');
+}
+
+/* ───────────── Ana səhifə ───────────── */
+var META = null;
+async function loadMeta() {
+  if (META) return META;
+  try { META = (await api('/api/meta')).grades; } catch (e) { META = {}; }
+  return META;
+}
+
+async function viewHome(my) {
+  setMeta('7-11-ci siniflər üçün onlayn fizika testləri', 'Fizika testləri, izahlı cavablar, düsturlar cədvəli və məqalələr. 7-ci sinifdən 11-ci sinfə qədər pulsuz hazırlaş.');
+  document.title = CFG.siteName + ' – 7-11-ci siniflər üçün onlayn fizika testləri';
+  var meta = await loadMeta();
+  if (my !== token) return;
+
+  var cards = [7, 8, 9, 10, 11].map(function (g) {
+    var info = meta[g];
+    var cnt = info ? info.total + ' sual' : '';
+    return '<a class="grade-card" href="/testler" data-link data-quick-grade="' + g + '">' +
+      '<div class="n">' + g + '</div><div class="muted small">' + gradeName(g) + '</div>' +
+      '<div class="t">' + esc(GRADE_INFO[g]) + '</div>' +
+      (cnt ? '<div class="c">' + cnt + ' →</div>' : '') + '</a>';
+  }).join('');
+
+  var posts = ARTICLES.slice(0, 3).map(postCard).join('');
+
+  var art = '<svg viewBox="0 0 360 260" role="img" aria-label="Üfüqi atılmış cismin trayektoriyası">' +
+    '<g stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"><path d="M30 230H340M30 230V20"/></g>' +
+    '<path d="M30 60 Q 190 60 330 225" stroke="#f4a261" stroke-width="3.5" fill="none" stroke-dasharray="8 7"/>' +
+    '<g fill="#fff"><circle cx="30" cy="60" r="9"/><circle cx="110" cy="75" r="9" opacity=".75"/><circle cx="190" cy="115" r="9" opacity=".55"/><circle cx="262" cy="170" r="9" opacity=".4"/></g>' +
+    '<g stroke="#4dabf7" stroke-width="3" fill="none"><path d="M30 60h60M84 53l9 7-9 7"/></g>' +
+    '<text x="105" y="48" fill="#c9d3e0" font-size="14" font-family="Georgia,serif" font-style="italic">v₀</text>' +
+    '<text x="300" y="205" fill="#c9d3e0" font-size="14" font-family="Georgia,serif" font-style="italic">y = gt²/2</text></svg>';
+
+  app.innerHTML =
+    '<section class="hero"><div class="hero-in"><div>' +
+    '<h1>Fizikanı yoxla, <em>səhvlərindən</em> öyrən</h1>' +
+    '<p class="lead">7-ci sinifdən 11-ci sinfə qədər mövzular üzrə testlər. Hər sualdan sonra düzgün cavabın izahını görürsən – yalnız bal yox, anlayış qazanırsan.</p>' +
+    '<div class="cta-row"><a class="btn" href="/testler" data-link>Testə başla</a><a class="btn sec" href="/dusturlar" data-link>Düsturlar cədvəli</a></div>' +
+    '</div><div class="hero-art">' + art + '</div></div></section>' +
+    '<div class="wrap"><div>' +
+    '<section class="section" style="margin-top:0"><h2>Sinfini seç</h2><div class="grid g5">' + cards + '</div></section>' +
+    ad('top') +
+    '<section class="section"><h2>Necə işləyir?</h2><div class="steps">' +
+    '<div class="card step"><h3>Sinif və mövzu</h3><p class="small muted" style="margin:0">Sinfini, istəsən konkret mövzunu və sualların sayını seç.</p></div>' +
+    '<div class="card step"><h3>Test həll et</h3><p class="small muted" style="margin:0">Suallar hər dəfə təsadüfi sıra ilə, variantlar isə qarışdırılmış gəlir.</p></div>' +
+    '<div class="card step"><h3>İzahı oxu</h3><p class="small muted" style="margin:0">Nəticədən sonra hər sualın düzgün cavabı və qısa izahı göstərilir.</p></div>' +
+    '</div></section>' +
+    '<section class="section"><h2>Yeni məqalələr</h2><div class="grid g3">' + posts + '</div>' +
+    '<p style="margin-top:1rem"><a href="/meqaleler" data-link>Bütün məqalələrə bax →</a></p></section>' +
+    '<section class="section prose"><h2>Bu sayt kimin üçündür?</h2>' +
+    '<p>Fizika məktəb proqramında ən çox sual yaradan fənlərdən biridir. Çox vaxt problem düsturları bilməməkdə yox, onları hansı situasiyada tətbiq etməyi seçə bilməməkdədir. Buna görə saytdakı testlər yalnız «düzgün/yanlış» nəticəsi vermir, hər sualın arxasındakı məntiqi də izah edir.</p>' +
+    '<p>Layihə şagirdlər, valideynlər və fizika müəllimləri üçün nəzərdə tutulub: dərsdən sonra mövzunu möhkəmləndirmək, imtahan öncəsi təkrar etmək və ya sinifdə qısa yoxlama keçirmək üçün istifadə edə bilərsiniz. Bütün funksiyalar pulsuzdur və qeydiyyat tələb etmir.</p></section>' +
+    ad('bottom') +
+    '</div>' + sidebar() + '</div>';
+}
+
+function postCard(a) {
+  return '<a class="post" href="/meqale/' + a.slug + '" data-link><span class="tag">' + esc(a.tag) + '</span><h3>' + esc(a.title) +
+    '</h3><p>' + esc(a.desc) + '</p><span class="meta">' + a.read + ' dəq. oxu · ' + gradeName(a.grade) + '</span></a>';
+}
+
+/* ───────────── Məqalələr ───────────── */
+function viewArticles() {
+  setMeta('Fizika məqalələri və dərs materialları', 'Nyuton qanunları, Om qanunu, Arximed qüvvəsi, istilik ötürülməsi və imtahana hazırlıq haqqında sadə dildə məqalələr.');
+  app.innerHTML = page(
+    '<h1 class="page-title">Məqalələr</h1><p class="lead">Mövzuları sadə dildə, nümunə və məsələlərlə izah edən yazılar.</p>' +
+    '<div class="grid g3" style="margin-top:1.4rem">' + ARTICLES.map(postCard).join('') + '</div>' + ad('bottom'), true);
+}
+
+function viewArticle(slug) {
+  var a = articleBySlug(slug);
+  if (!a) return view404();
+  setMeta(a.title, a.desc);
+  var body = a.body.slice();
+  var inline = ad('content');
+  if (inline) body.splice(2, 0, inline);
+  var related = ARTICLES.filter(function (x) { return x.slug !== a.slug; }).slice(0, 3).map(postCard).join('');
+  app.innerHTML = page(
+    '<nav class="crumbs" aria-label="Səhifə yolu"><a href="/" data-link>Ana səhifə</a> › <a href="/meqaleler" data-link>Məqalələr</a> › ' + esc(a.tag) + '</nav>' +
+    '<article class="prose"><h1>' + esc(a.title) + '</h1>' +
+    '<div class="byline">' + a.read + ' dəqiqəlik oxu · ' + gradeName(a.grade) + ' üçün · ' + esc(CFG.siteName) + ' redaksiyası</div>' +
+    body.join('') + '</article>' +
+    '<div class="card" style="margin-top:1.8rem"><h3>Öyrəndiklərini yoxla</h3><p class="small muted">Mövzunu bərkitmək üçün ' + gradeName(a.grade) + ' testini həll et.</p><a class="btn" href="/testler" data-link data-quick-grade="' + (a.grade < 7 ? 7 : a.grade) + '">Testə keç</a></div>' +
+    ad('bottom') +
+    '<h2>Digər məqalələr</h2><div class="grid g3">' + related + '</div>', true);
+}
+
+/* ───────────── Düsturlar ───────────── */
+function viewFormulas() {
+  setMeta('Fizika düsturları cədvəli (7-11-ci siniflər)', 'Məktəb fizikasının əsas düsturları, mənaları və SI vahidləri bir səhifədə.');
+  var blocks = [7, 8, 9, 10, 11].map(function (g, i) {
+    var rows = FORMULAS[g].map(function (r) {
+      return '<tr><td class="f">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+    }).join('');
+    return '<h2 id="s' + g + '">' + gradeName(g) + '</h2><div class="tbl-wrap"><table><thead><tr><th>Düstur</th><th>Mənası</th><th>SI vahidi</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      (i === 1 ? ad('content') : '');
+  }).join('');
+  app.innerHTML = page(
+    '<h1 class="page-title">Fizika düsturları</h1><p class="lead">Məsələ həll edərkən tez baxmaq üçün sinifə görə qruplaşdırılmış əsas düsturlar. Kəmiyyətləri həmişə SI vahidlərinə çevirib hesablayın.</p>' +
+    '<div class="pills">' + [7, 8, 9, 10, 11].map(function (g) { return '<a class="pill" style="text-decoration:none" href="#s' + g + '">' + gradeName(g) + '</a>'; }).join('') + '</div>' +
+    blocks + '<div class="note">Cədvəldə məktəb kursunun əsas düsturları verilib. Bəzi düsturların tətbiq şərtləri var (məsələn, bərabərtəcilli hərəkət üçün təcil sabit olmalıdır). Dərslikdəki izahlarla birlikdə istifadə edin.</div>' + ad('bottom'), true);
+}
+
+/* ───────────── Sabit səhifələr ───────────── */
+function viewAbout() {
+  setMeta('Haqqımızda', 'Layihə nədir, kim üçündür və suallar necə hazırlanır.');
+  app.innerHTML = page(
+    '<h1>Haqqımızda</h1><div class="prose">' +
+    '<p><b>' + esc(CFG.siteName) + '</b> – 7-ci sinifdən 11-ci sinfə qədər şagirdlərin fizikanı özlərini yoxlayaraq öyrənməsi üçün yaradılmış pulsuz təhsil saytıdır.</p>' +
+    '<h2>Məqsədimiz</h2><p>Fizikanı əzbərləməyə yox, anlamağa əsaslanan məşq mühiti yaratmaq istəyirik. Ona görə testdən sonra yalnız xal göstərmirik, hər sual üçün düzgün cavabı və qısa izahı da veririk ki, şagird səhvinin səbəbini görsün.</p>' +
+    '<h2>Məzmun necə hazırlanır?</h2><ul><li>Suallar məktəb fizika proqramının mövzularına uyğun tərtib olunur: mexanika, istilik, elektrik, optika, kvant və atom fizikası.</li><li>Hər sualın bir düzgün cavabı və izahı olur, variantların sırası hər dəfə dəyişdirilir.</li><li>Məqalələr və düsturlar cədvəli sadə dildə, nümunə məsələlərlə yazılır.</li><li>Tapılan səhvlər <a href="/elaqe" data-link>əlaqə formu</a> vasitəsilə bildirilə bilər və yoxlanıldıqdan sonra düzəldilir.</li></ul>' +
+    '<h2>Kim üçündür?</h2><p>Şagirdlər dərsdən sonra təkrar üçün, valideynlər övladının hazırlığını izləmək üçün, müəllimlər isə sinifdə qısa yoxlama keçirmək üçün saytdan istifadə edə bilərlər.</p>' +
+    '<h2>Sayt necə maliyyələşir?</h2><p>Sayt tamamilə pulsuzdur və qeydiyyat tələb etmir. Saytın saxlanma xərclərini ödəmək üçün səhifələrdə Google AdSense reklamları göstərilə bilər. Reklamlar məzmundan aydın şəkildə ayrılır və «Reklam» yazısı ilə işarələnir. Ətraflı məlumat üçün <a href="/mexfiyyet-siyaseti" data-link>Məxfilik siyasətinə</a> baxın.</p>' +
+    '<h2>Bizimlə əlaqə</h2><p>Sual, təklif və ya əməkdaşlıq üçün <a href="/elaqe" data-link>Əlaqə</a> səhifəsindən yaza bilərsiniz.</p></div>', true);
+}
+
+function viewContact() {
+  setMeta('Əlaqə', 'Sual, təklif və ya xəta bildirişi üçün bizimlə əlaqə saxlayın.');
+  var mail = CFG.contactEmail ? '<p>E-poçt: <a href="mailto:' + esc(CFG.contactEmail) + '">' + esc(CFG.contactEmail) + '</a></p>' : '';
+  app.innerHTML = page(
+    '<h1>Əlaqə</h1><p class="lead">Testdə səhv tapmısınızsa, yeni mövzu təklifiniz varsa və ya sadəcə fikrinizi bildirmək istəyirsinizsə, yazın. Mesajlara adətən bir neçə iş günü ərzində cavab verilir.</p>' + mail +
+    '<form class="card" data-submit="contact" style="margin-top:1.2rem" novalidate>' +
+    '<label class="fl" for="c-name">Adınız</label><input type="text" id="c-name" name="name" maxlength="80" required autocomplete="name">' +
+    '<label class="fl" for="c-email">E-poçt ünvanınız</label><input type="email" id="c-email" name="email" maxlength="120" required autocomplete="email">' +
+    '<label class="fl" for="c-msg">Mesaj</label><textarea id="c-msg" name="message" maxlength="3000" required></textarea>' +
+    '<div class="hp" aria-hidden="true"><label>Bu sahəni boş buraxın<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
+    '<div id="c-status"></div>' +
+    '<p style="margin:1rem 0 0"><button class="btn" type="submit">Göndər</button></p></form>', false);
+}
+
+ACTIONS.contact = async function (form) {
+  var st = $('#c-status');
+  var btn = $('button[type=submit]', form);
+  var data = {};
+  new FormData(form).forEach(function (v, k) { data[k] = v; });
+  btn.disabled = true;
+  st.innerHTML = '';
+  try {
+    await api('/api/contact', { method: 'POST', body: data });
+    form.reset();
+    st.innerHTML = '<div class="alert ok">Mesajınız göndərildi. Təşəkkür edirik!</div>';
+  } catch (e) {
+    st.innerHTML = '<div class="alert err">' + esc(e.message) + '</div>';
+  }
+  btn.disabled = false;
+};
+
+function viewPrivacy() {
+  setMeta('Məxfilik siyasəti', 'Saytda hansı məlumatların toplandığı, cookie və Google AdSense reklamlarından necə istifadə olunduğu.');
+  app.innerHTML = page(
+    '<h1>Məxfilik siyasəti</h1><p class="muted">Son yenilənmə: 2026-cı il</p><div class="prose">' +
+    '<p>Bu səhifə <b>' + esc(CFG.siteName) + '</b> saytından istifadə edərkən hansı məlumatların işləndiyini izah edir. Saytdan istifadə etməklə siyasətin şərtləri ilə razılaşmış olursunuz.</p>' +
+    '<h2>1. Hansı məlumatları toplayırıq?</h2><ul>' +
+    '<li><b>Test nəticələri.</b> Son test nəticələriniz yalnız sizin brauzerinizin yaddaşında (localStorage) saxlanılır və serverə göndərilmir. Brauzer məlumatlarını silməklə onları təmizləyə bilərsiniz.</li>' +
+    '<li><b>Əlaqə forması.</b> Formu doldurduğunuzda adınız, e-poçt ünvanınız və mesajınız yalnız sizə cavab vermək məqsədilə saxlanılır. Bu məlumatlar üçüncü tərəflərə satılmır və ya ötürülmür.</li>' +
+    '<li><b>Texniki məlumatlar.</b> Hər bir veb server kimi, saytın serveri IP ünvanı, brauzer növü və ziyarət vaxtı kimi standart texniki jurnal məlumatlarını işləyə bilər.</li></ul>' +
+    '<p>Saytda istifadəçi hesabı yaradılmır, ad, ünvan və ya telefon nömrəsi tələb olunmur.</p>' +
+    '<h2>2. Cookie faylları</h2><p>Cookie – saytın brauzerinizdə saxladığı kiçik mətn faylıdır. Saytımız öz işləməsi üçün zəruri olan minimum cookie və yaddaş texnologiyalarından (məsələn, cookie bildirişinə verdiyiniz cavabın yadda saxlanması) istifadə edir. Brauzerinizin ayarlarından cookie-ləri istənilən vaxt bloklaya və ya silə bilərsiniz, lakin bu halda saytın bəzi imkanları düzgün işləməyə bilər.</p>' +
+    '<h2>3. Google AdSense və reklam cookie-ləri</h2>' +
+    '<p>Saytda reklam göstərmək üçün Google AdSense xidmətindən istifadə oluna bilər. Bu barədə bilməli olduğunuz məqamlar:</p><ul>' +
+    '<li>Google də daxil olmaqla üçüncü tərəf təchizatçıları saytımıza əvvəlki ziyarətlərinizə əsasən reklam göstərmək üçün cookie-lərdən istifadə edir.</li>' +
+    '<li>Google-un reklam cookie-lərindən (o cümlədən DART cookie) istifadə etməsi ona və tərəfdaşlarına bu saytdakı və/və ya internetdəki digər saytlardakı ziyarətlərinizə əsasən sizə reklam göstərmək imkanı verir.</li>' +
+    '<li>Fərdiləşdirilmiş reklamı <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> səhifəsindən söndürə bilərsiniz. Üçüncü tərəf təchizatçılarının fərdiləşdirilmiş reklam üçün cookie istifadəsini <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">www.aboutads.info</a> ünvanından da deaktiv etmək mümkündür.</li>' +
+    '<li>Google-un məlumatlardan necə istifadə etdiyi barədə ətraflı məlumatı <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google-un tərəfdaş saytlardan istifadə qaydaları</a> səhifəsində oxuya bilərsiniz.</li></ul>' +
+    '<p>Avropa İqtisadi Məkanı, Böyük Britaniya və İsveçrədəki istifadəçilər üçün Google tərəfindən sertifikatlaşdırılmış razılıq idarəetmə mexanizmi göstərilə bilər.</p>' +
+    '<h2>4. Xarici keçidlər</h2><p>Saytda üçüncü tərəf saytlarına keçidlər ola bilər. Bu saytların məzmununa və məxfilik qaydalarına görə məsuliyyət daşımırıq.</p>' +
+    '<h2>5. Uşaqların məxfiliyi</h2><p>Sayt məktəblilər üçün nəzərdə tutulsa da, biz 13 yaşdan kiçik uşaqlardan bilərəkdən şəxsi məlumat toplamırıq. Valideyn və ya qəyyum uşağının bizə məlumat göndərdiyini düşünürsə, əlaqə vasitəsilə bildirməlidir, belə məlumatlar silinəcək.</p>' +
+    '<h2>6. Hüquqlarınız</h2><p>Bizə göndərdiyiniz məlumatların silinməsini və ya düzəldilməsini istəyə bilərsiniz. Bunun üçün <a href="/elaqe" data-link>Əlaqə</a> səhifəsindən müraciət etmək kifayətdir.</p>' +
+    '<h2>7. Siyasətdə dəyişikliklər</h2><p>Bu siyasət vaxtaşırı yenilənə bilər. Dəyişikliklər bu səhifədə dərc olunduğu andan qüvvəyə minir.</p>' +
+    '<h2>8. Əlaqə</h2><p>Məxfilik ilə bağlı sualları <a href="/elaqe" data-link>Əlaqə</a> səhifəsi vasitəsilə göndərə bilərsiniz.' + (CFG.contactEmail ? ' E-poçt: <a href="mailto:' + esc(CFG.contactEmail) + '">' + esc(CFG.contactEmail) + '</a>.' : '') + '</p></div>', false);
+}
+
+function viewTerms() {
+  setMeta('İstifadə şərtləri', 'Saytdan istifadə qaydaları, məsuliyyətin məhdudlaşdırılması və müəllif hüquqları.');
+  app.innerHTML = page(
+    '<h1>İstifadə şərtləri</h1><p class="muted">Son yenilənmə: 2026-cı il</p><div class="prose">' +
+    '<p>' + esc(CFG.siteName) + ' saytından istifadə etməklə aşağıdakı şərtlərlə razılaşırsınız.</p>' +
+    '<h2>1. Təhsil məqsədi</h2><p>Sayt yalnız şəxsi təhsil və məlumat məqsədləri üçün nəzərdə tutulub. Testlər biliyin özünüyoxlaması üçündür və rəsmi imtahan nəticəsini əvəz etmir.</p>' +
+    '<h2>2. Məzmunun dəqiqliyi</h2><p>Məzmunu diqqətlə hazırlamağa çalışırıq, lakin onun tam dəqiqliyinə və ya hər hansı imtahan üçün kifayətliyinə zəmanət vermirik. Xəta tapsanız, <a href="/elaqe" data-link>bizə bildirin</a>.</p>' +
+    '<h2>3. İstifadə qaydaları</h2><p>Saytın işləməsinə mane olmaq, avtomatlaşdırılmış vasitələrlə kütləvi sorğu göndərmək, admin hissəyə icazəsiz daxil olmağa cəhd etmək və saytın məzmununu icazəsiz kommersiya məqsədilə kopyalamaq qadağandır.</p>' +
+    '<h2>4. Müəllif hüquqları</h2><p>Saytdakı mətnlər, suallar və dizayn müəllif hüququ ilə qorunur. Qeyri-kommersiya təhsil məqsədilə qısa sitat gətirmək mənbəyə keçid verilməklə mümkündür.</p>' +
+    '<h2>5. Reklam və xarici keçidlər</h2><p>Saytda Google AdSense kimi xidmətlər vasitəsilə reklamlar göstərilə bilər. Reklam verənlərin təklif etdiyi məhsul və xidmətlərə görə məsuliyyət daşımırıq.</p>' +
+    '<h2>6. Məsuliyyətin məhdudlaşdırılması</h2><p>Sayt «olduğu kimi» təqdim olunur. Saytdan istifadə nəticəsində yarana biləcək hər hansı birbaşa və ya dolayı zərərə görə məsuliyyət daşımırıq.</p>' +
+    '<h2>7. Dəyişikliklər</h2><p>Şərtlər əvvəlcədən xəbərdarlıq etmədən yenilənə bilər. Saytdan istifadəni davam etdirmək yenilənmiş şərtlərlə razılıq sayılır.</p></div>', false);
+}
+
+/* ═════════════════════════════════════════════════════════
+   TESTLƏR
+   ═════════════════════════════════════════════════════════ */
+var T = { phase: 'pick', grade: 7, topic: '', count: 10, qs: [], ans: {}, i: 0, t0: 0, secs: 0, result: null, interval: null, loading: false };
+
+function stopTimer() { if (T.interval) { clearInterval(T.interval); T.interval = null; } }
+function startTimer() {
+  stopTimer();
+  T.interval = setInterval(function () {
+    var el = $('#timer');
+    if (el) el.textContent = fmtTime(Math.floor((Date.now() - T.t0) / 1000));
+  }, 1000);
+}
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem('ft_history') || '[]'); } catch (e) { return []; }
+}
+function pushHistory(entry) {
+  var h = getHistory(); h.unshift(entry);
+  try { localStorage.setItem('ft_history', JSON.stringify(h.slice(0, 8))); } catch (e) { /* yaddaş dolu */ }
+}
+
+async function viewTests(my) {
+  setMeta('Fizika testləri – sinfini seç və başla', '7, 8, 9, 10 və 11-ci siniflər üçün mövzular üzrə fizika testləri. Hər sualdan sonra düzgün cavabın izahı göstərilir.');
+  if (T.phase === 'run') return drawRun();
+  if (T.phase === 'done') return drawResult();
+  var meta = await loadMeta();
+  if (my !== token) return;
+  drawPick(meta);
+}
+
+function drawPick(meta) {
+  var grades = Object.keys(meta).map(Number).sort(function (a, b) { return a - b; });
+  if (!grades.length) {
+    app.innerHTML = page('<h1>Testlər</h1><div class="alert warn">Hələlik sual əlavə olunmayıb. Bir az sonra yenidən yoxlayın.</div>', false);
+    return;
+  }
+  if (!meta[T.grade]) T.grade = grades[0];
+  var info = meta[T.grade];
+  var total = info.total;
+  var counts = [5, 10, 15, 20].filter(function (n) { return n < total; });
+  counts.push(0); // 0 = hamısı
+  if (counts.indexOf(T.count) < 0) T.count = 0;
+  var topicTotal = T.topic ? (info.topics.filter(function (t) { return t.name === T.topic; })[0] || { count: total }).count : total;
+
+  var pills = grades.map(function (g) {
+    return '<button type="button" class="pill' + (g === T.grade ? ' on' : '') + '" data-act="pick-grade" data-v="' + g + '">' + gradeName(g) + '</button>';
+  }).join('');
+
+  var topics = '<option value="">Bütün mövzular (' + total + ' sual)</option>' + info.topics.map(function (t) {
+    return '<option value="' + esc(t.name) + '"' + (t.name === T.topic ? ' selected' : '') + '>' + esc(t.name) + ' (' + t.count + ')</option>';
+  }).join('');
+  var countOpts = counts.map(function (n) {
+    var label = n === 0 ? 'Hamısı (' + Math.min(topicTotal, 50) + ')' : n + ' sual';
+    return '<option value="' + n + '"' + (n === T.count ? ' selected' : '') + '>' + label + '</option>';
+  }).join('');
+
+  var hist = getHistory();
+  var histHtml = hist.length ? '<section class="section"><h2>Son nəticələrin</h2><div class="tbl-wrap"><table><thead><tr><th>Tarix</th><th>Sinif</th><th>Mövzu</th><th>Nəticə</th><th>Vaxt</th></tr></thead><tbody>' +
+    hist.map(function (h) {
+      return '<tr><td>' + esc(fmtDate(h.date)) + '</td><td>' + esc(gradeName(h.grade)) + '</td><td>' + esc(h.topic || 'Hamısı') + '</td><td><b>' + h.correct + '/' + h.total + '</b></td><td>' + fmtTime(h.secs) + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="small muted">Bu məlumat yalnız sənin brauzerində saxlanılır.</p></section>' : '';
+
+  app.innerHTML = page(
+    '<h1 class="page-title">Fizika testləri</h1><p class="lead">Sinfini seç, istəsən mövzunu müəyyənləşdir və başla. Düzgün cavablar yalnız testi bitirdikdən sonra göstərilir.</p>' +
+    '<div class="card" style="margin-top:1.2rem"><label class="fl" style="margin-top:0">Sinif</label><div class="pills">' + pills + '</div>' +
+    '<div class="row2"><div><label class="fl" for="f-topic">Mövzu</label><select id="f-topic" data-change="set-topic">' + topics + '</select></div>' +
+    '<div><label class="fl" for="f-count">Sualların sayı</label><select id="f-count" data-change="set-count">' + countOpts + '</select></div></div>' +
+    '<p style="margin:1.4rem 0 0"><button class="btn" data-act="start" id="startBtn">Testə başla</button></p></div>' +
+    ad('top') + histHtml +
+    '<section class="section prose"><h2>Testdən necə maksimum fayda götürmək olar?</h2>' +
+    '<ul><li>Hər sualı diqqətlə oxuyun, cavabı təxmin etməzdən əvvəl özünüz hesablamağa çalışın.</li><li>Cavabını bilmədiyiniz sualı keçib sonra qayıda bilərsiniz – yuxarıdakı nömrələrdən istifadə edin.</li><li>Test bitdikdən sonra yalnız səhv cavablarınızın izahını oxuyun və həmin mövzunun <a href="/dusturlar" data-link>düsturlarına</a> baxın.</li><li>Eyni mövzunu bir neçə gündən sonra yenidən həll edin – sual və variantların sırası hər dəfə dəyişir.</li></ul></section>', true);
+}
+
+ACTIONS['pick-grade'] = function (el) {
+  T.grade = Number(el.getAttribute('data-v')); T.topic = ''; T.count = 10;
+  drawPick(META);
+};
+ACTIONS['set-topic'] = function (el) { T.topic = el.value; drawPick(META); };
+ACTIONS['set-count'] = function (el) { T.count = Number(el.value); };
+
+ACTIONS.start = async function (btn) {
+  btn.disabled = true; btn.textContent = 'Yüklənir…';
+  try {
+    var q = '/api/quiz?grade=' + T.grade + '&count=' + (T.count === 0 ? 50 : T.count) + (T.topic ? '&topic=' + encodeURIComponent(T.topic) : '');
+    var data = await api(q);
+    if (!data.questions.length) throw new Error('Bu seçim üçün sual tapılmadı.');
+    T.qs = data.questions; T.ans = {}; T.i = 0; T.t0 = Date.now(); T.result = null; T.phase = 'run';
+    drawRun();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    toast(e.message, 'err');
+    btn.disabled = false; btn.textContent = 'Testə başla';
+  }
+};
+
+function drawRun() {
+  var n = T.qs.length, q = T.qs[T.i];
+  var answered = Object.keys(T.ans).length;
+  var letters = 'ABCDEF';
+  var opts = q.options.map(function (o, idx) {
+    var sel = T.ans[q.id] === o;
+    return '<button type="button" class="opt' + (sel ? ' sel' : '') + '" role="radio" aria-checked="' + sel + '" data-act="opt" data-v="' + idx + '"><span class="k">' + letters[idx] + '</span><span>' + esc(o) + '</span></button>';
+  }).join('');
+  var nav = T.qs.map(function (x, idx) {
+    return '<button type="button" data-act="goto" data-v="' + idx + '" class="' + (T.ans[x.id] !== undefined ? 'done ' : '') + (idx === T.i ? 'cur' : '') + '" aria-label="' + (idx + 1) + '-ci sual">' + (idx + 1) + '</button>';
+  }).join('');
+  var last = T.i === n - 1;
+  app.innerHTML = '<div class="wrap single"><div style="max-width:760px;margin:0 auto;width:100%">' +
+    '<div class="qhead"><span class="chip">' + esc(gradeName(T.grade)) + ' · ' + esc(q.topic) + '</span>' +
+    '<span class="timer" aria-label="Keçən vaxt">⏱ <span id="timer">' + fmtTime(Math.floor((Date.now() - T.t0) / 1000)) + '</span></span></div>' +
+    '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + answered + '"><i style="width:' + (answered / n * 100) + '%"></i></div>' +
+    '<div class="card"><p class="muted small" style="margin-bottom:.4rem">Sual ' + (T.i + 1) + ' / ' + n + '</p><div class="qtext">' + esc(q.question) + '</div>' +
+    '<div role="radiogroup" aria-label="Variantlar">' + opts + '</div>' +
+    '<div class="qactions"><button class="btn ghost" data-act="prev"' + (T.i === 0 ? ' disabled' : '') + '>← Əvvəlki</button>' +
+    (last ? '<button class="btn" data-act="finish">Testi bitir</button>' : '<button class="btn" data-act="next">Növbəti →</button>') + '</div>' +
+    '<div class="qnav" aria-label="Sualların naviqasiyası">' + nav + '</div></div>' +
+    '<p style="text-align:center;margin-top:1rem"><button class="btn sm ghost" data-act="finish">Testi indi bitir</button> <button class="btn sm ghost" data-act="cancel">Ləğv et</button></p>' +
+    '</div></div>';
+  startTimer();
+}
+
+ACTIONS.opt = function (el) {
+  var q = T.qs[T.i];
+  T.ans[q.id] = q.options[Number(el.getAttribute('data-v'))];
+  drawRun();
+};
+ACTIONS.prev = function () { if (T.i > 0) { T.i--; drawRun(); } };
+ACTIONS.next = function () { if (T.i < T.qs.length - 1) { T.i++; drawRun(); } };
+ACTIONS.goto = function (el) { T.i = Number(el.getAttribute('data-v')); drawRun(); };
+ACTIONS.cancel = function () {
+  if (confirm('Testi ləğv etmək istəyirsiniz? Cavablarınız silinəcək.')) { T.phase = 'pick'; stopTimer(); render(); }
+};
+ACTIONS.finish = async function () {
+  var empty = T.qs.length - Object.keys(T.ans).length;
+  if (empty > 0 && !confirm(empty + ' sual cavabsız qalıb. Yenə də testi bitirmək istəyirsiniz?')) return;
+  stopTimer();
+  T.secs = Math.floor((Date.now() - T.t0) / 1000);
+  try {
+    var payload = T.qs.map(function (q) { return { id: q.id, answer: T.ans[q.id] === undefined ? null : T.ans[q.id] }; });
+    T.result = await api('/api/check', { method: 'POST', body: { answers: payload } });
+    T.phase = 'done';
+    pushHistory({ date: new Date().toISOString(), grade: T.grade, topic: T.topic, correct: T.result.correct, total: T.result.total, secs: T.secs });
+    drawResult();
+    activateAds();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    toast(e.message, 'err');
+    drawRun();
+  }
+};
+
+function drawResult() {
+  var r = T.result;
+  var pct = r.total ? Math.round(r.correct / r.total * 100) : 0;
+  var msg = pct >= 90 ? 'Əla nəticə! Bu mövzuları yaxşı bilirsən.' : pct >= 70 ? 'Yaxşı nəticə. Bir neçə mövzunu təkrar etmək kifayətdir.' : pct >= 50 ? 'Orta nəticə. Səhv etdiyin suallara aşağıdakı izahlarla bax.' : 'Bu mövzulara təkrar lazımdır. Düsturlar cədvəli və məqalələr kömək edə bilər.';
+  var items = r.review.map(function (x, i) {
+    var cls = x.ok ? 'ok' : x.given === null ? 'skip' : 'bad';
+    var yours = x.given === null ? '<span class="muted">Cavab verilməyib</span>' : '<span class="' + (x.ok ? 'good' : 'badc') + '">' + esc(x.given) + '</span>';
+    return '<li class="' + cls + '"><div><b>' + (i + 1) + '.</b> ' + esc(x.question) + '</div>' +
+      '<div class="a">Sənin cavabın: ' + yours + '</div>' +
+      (x.ok ? '' : '<div class="a">Düzgün cavab: <span class="good">' + esc(x.correctAnswer) + '</span></div>') +
+      (x.explanation ? '<p class="e">💡 ' + esc(x.explanation) + '</p>' : '') + '</li>';
+  }).join('');
+  app.innerHTML = page(
+    '<h1 class="page-title">Test nəticən</h1>' +
+    '<div class="card"><div class="result-top"><div class="ring" style="--p:' + pct + '"><span>' + pct + '%</span></div><div>' +
+    '<h2 style="margin:0 0 .3em">' + r.correct + ' / ' + r.total + ' düzgün</h2><p style="margin:0">' + msg + '</p>' +
+    '<div class="stats"><span class="stat ok">Düz: ' + r.correct + '</span><span class="stat bad">Səhv: ' + r.wrong + '</span><span class="stat skip">Boş: ' + r.empty + '</span><span class="stat skip">⏱ ' + fmtTime(T.secs) + '</span></div></div></div>' +
+    '<div class="cta-row"><button class="btn" data-act="retry">Eyni seçimlə yenidən</button><button class="btn sec" data-act="again">Başqa test seç</button></div></div>' +
+    ad('content') +
+    '<h2>Cavabların təhlili</h2><ol class="rv">' + items + '</ol>' +
+    ad('bottom') +
+    '<div class="note"><b>Növbəti addım:</b> səhv etdiyin mövzular üçün <a href="/dusturlar" data-link>düsturlar cədvəlinə</a> və <a href="/meqaleler" data-link>məqalələrə</a> bax.</div>', true);
+}
+ACTIONS.retry = function (btn) { T.phase = 'pick'; ACTIONS.start(btn); };
+ACTIONS.again = function () { T.phase = 'pick'; render(); };
+
+/* ═════════════════════════════════════════════════════════
+   ADMİN PANELİ
+   ═════════════════════════════════════════════════════════ */
+var A = { tab: 'panel', stats: null, settings: null, defaultPw: false, q: { grade: '', search: '', page: 1, data: null }, editing: null };
+
+async function viewAdmin(my) {
+  setMeta('İdarəetmə paneli', '');
+  app.innerHTML = '<div class="wrap single"><p class="muted">Yüklənir…</p></div>';
+  var st;
+  try { st = await api('/api/admin/login'); } catch (e) { st = { loggedIn: false }; }
+  if (my !== token) return;
+  if (!st.loggedIn) return drawLogin();
+  A.defaultPw = !!st.defaultPassword;
+  drawAdmin();
+}
+
+function drawLogin() {
+  app.innerHTML = '<div class="wrap single"><form class="card login" data-submit="login">' +
+    '<h1 style="font-size:1.7rem">Admin girişi</h1><p class="muted small">Bu bölmə yalnız sayt sahibi üçündür.</p>' +
+    '<label class="fl" for="pw">Parol</label><input type="password" id="pw" name="password" autocomplete="current-password" required autofocus>' +
+    '<div id="login-err"></div><p style="margin:1.2rem 0 0"><button class="btn" type="submit" style="width:100%">Daxil ol</button></p></form></div>';
+}
+ACTIONS.login = async function (form) {
+  var pw = form.elements.password.value;
+  var err = $('#login-err');
+  err.innerHTML = '';
+  try {
+    var r = await api('/api/admin/login', { method: 'POST', body: { password: pw } });
+    A.defaultPw = !!r.defaultPassword;
+    A.tab = 'panel';
+    drawAdmin();
+  } catch (e) {
+    err.innerHTML = '<div class="alert err">' + esc(e.message) + '</div>';
+  }
+};
+ACTIONS.logout = async function () {
+  try { await api('/api/admin/login', { method: 'DELETE' }); } catch (e) { /* ignore */ }
+  drawLogin();
+};
+
+function authFail(e) {
+  if (e && e.status === 401) { toast('Sessiya bitib. Yenidən daxil olun.', 'err'); drawLogin(); return true; }
+  return false;
+}
+
+function drawAdmin() {
+  var tabs = [['panel', '📊 Panel'], ['questions', '❓ Suallar'], ['ads', '💰 Reklam (AdSense)'], ['messages', '✉️ Mesajlar'], ['settings', '⚙️ Ayarlar']];
+  var nav = tabs.map(function (t) {
+    return '<button data-act="tab" data-v="' + t[0] + '" class="' + (A.tab === t[0] ? 'on' : '') + '">' + t[1] +
+      (t[0] === 'messages' && A.stats && A.stats.messages ? '<span class="badge">' + A.stats.messages + '</span>' : '') + '</button>';
+  }).join('');
+  app.innerHTML = '<div class="adm"><nav class="adm-nav" aria-label="Admin menyusu">' + nav +
+    '<button data-act="logout" style="margin-top:.6rem">⎋ Çıxış</button></nav><section id="adm-body"><p class="muted">Yüklənir…</p></section></div>';
+  loadTab();
+}
+ACTIONS.tab = function (el) { A.tab = el.getAttribute('data-v'); drawAdmin(); };
+
+async function loadTab() {
+  var body = $('#adm-body');
+  if (!body) return;
+  try {
+    if (A.tab === 'panel') await tabPanel(body);
+    else if (A.tab === 'questions') await tabQuestions(body);
+    else if (A.tab === 'ads') await tabAds(body);
+    else if (A.tab === 'messages') await tabMessages(body);
+    else if (A.tab === 'settings') await tabSettings(body);
+  } catch (e) {
+    if (!authFail(e)) body.innerHTML = '<div class="alert err">' + esc(e.message) + '</div>';
+  }
+}
+
+/* ── Panel ── */
+async function tabPanel(body) {
+  var r = await Promise.all([api('/api/admin/stats'), api('/api/admin/settings')]);
+  A.stats = r[0]; A.settings = r[1].settings;
+  var s = A.stats, cfg = A.settings;
+  var max = Math.max.apply(null, s.perGrade.map(function (x) { return x.count; }).concat([1]));
+  var bars = s.perGrade.map(function (g) {
+    return '<div class="gbar"><span>' + g.grade + '-ci sinif</span><div><i style="width:' + (g.count / max * 100) + '%"></i></div><b>' + g.count + '</b></div>';
+  }).join('');
+  var checks = [
+    [true, 'Məxfilik siyasəti, İstifadə şərtləri, Haqqımızda və Əlaqə səhifələri mövcuddur'],
+    [true, 'Saytda 5 original məqalə və düsturlar cədvəli var'],
+    [s.totalQuestions >= 50, 'Suallar bazasında ən azı 50 sual var (hazırda ' + s.totalQuestions + ')'],
+    [!!cfg.adsense_client, 'AdSense naşir ID-si («Reklam» bölməsində) daxil edilib'],
+    [!!cfg.contact_email, 'Əlaqə e-poçtu («Ayarlar» bölməsində) göstərilib'],
+    [!s.defaultPassword, 'Admin parolu standart paroldan dəyişdirilib']
+  ];
+  body.innerHTML =
+    (s.defaultPassword ? '<div class="alert warn"><b>Diqqət:</b> hələ standart admin parolundan istifadə edirsiniz. «Ayarlar» bölməsindən dərhal dəyişdirin.</div>' : '') +
+    '<h1 style="font-size:1.8rem">İdarəetmə paneli</h1>' +
+    '<div class="kpis"><div class="kpi"><b>' + s.totalQuestions + '</b><span>Ümumi sual</span></div><div class="kpi"><b>' + s.perGrade.length + '</b><span>Aktiv sinif</span></div><div class="kpi"><b>' + s.messages + '</b><span>Mesaj</span></div><div class="kpi"><b>' + (s.adsReady ? 'Aktiv' : 'Yox') + '</b><span>Reklam statusu</span></div></div>' +
+    '<div class="card" style="margin-bottom:1.2rem"><h3>Siniflər üzrə suallar</h3>' + bars + '</div>' +
+    '<div class="card" style="margin-bottom:1.2rem"><h3>AdSense hazırlıq siyahısı</h3><ul class="check">' +
+    checks.map(function (c) { return '<li class="' + (c[0] ? 'ok' : '') + '">' + esc(c[1]) + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="card"><h3>AdSense təsdiqi üçün addımlar</h3><ol class="small" style="padding-left:1.2rem;margin:0">' +
+    '<li>Saytı öz <b>domen adına</b> (məs. <code class="k">fizikatest.az</code>) yerləşdirin. Pulsuz alt domenlər çox vaxt rədd edilir.</li>' +
+    '<li>AdSense hesabı açın və «Reklam» bölməsində <b>ca-pub-…</b> ID-ni daxil edib yadda saxlayın. Kod saytın <code class="k">&lt;head&gt;</code> hissəsinə, <code class="k">ads.txt</code> isə avtomatik əlavə olunur.</li>' +
+    '<li>AdSense-də saytınızın ünvanını əlavə edib yoxlamaya göndərin. Baxış bir neçə gündən 2-4 həftəyə qədər çəkə bilər.</li>' +
+    '<li>Təsdiq gələnə qədər saytı yeni sual və məqalələrlə yeniləyin, real ziyarətçi cəlb edin.</li>' +
+    '<li>Təsdiqdən sonra AdSense-də reklam blokları yaradın və onların ID-lərini «Reklam» bölməsinə yazın.</li></ol>' +
+    '<p class="small muted" style="margin:.8rem 0 0">Qeyd: təsdiq qərarını yalnız Google verir. Bu sayt onun əsas tələblərinə (orijinal məzmun, naviqasiya, məxfilik siyasəti, əlaqə, mobil uyğunluq) cavab verir, lakin heç kim 100% zəmanət verə bilməz.</p></div>';
+}
+
+/* ── Suallar ── */
+async function tabQuestions(body) {
+  var Q = A.q;
+  var qs = '?page=' + Q.page + (Q.grade ? '&grade=' + Q.grade : '') + (Q.search ? '&q=' + encodeURIComponent(Q.search) : '');
+  var d = await api('/api/admin/questions' + qs);
+  Q.data = d;
+  var pages = Math.max(1, Math.ceil(d.total / d.pageSize));
+  var gOpts = '<option value="">Bütün siniflər</option>' + [5, 6, 7, 8, 9, 10, 11].map(function (g) {
+    return '<option value="' + g + '"' + (String(g) === String(Q.grade) ? ' selected' : '') + '>' + gradeName(g) + '</option>';
+  }).join('');
+  var rows = d.items.map(function (it) {
+    return '<tr><td>' + it.grade + '</td><td>' + esc(it.topic) + '</td><td class="q">' + esc(it.question) + '</td><td>' + esc(it.options[it.correct]) + '</td>' +
+      '<td style="white-space:nowrap"><button class="btn sm ghost" data-act="q-edit" data-v="' + it.id + '">Redaktə</button> <button class="btn sm danger" data-act="q-del" data-v="' + it.id + '">Sil</button></td></tr>';
+  }).join('') || '<tr><td colspan="5" class="muted">Sual tapılmadı.</td></tr>';
+  body.innerHTML = '<h1 style="font-size:1.8rem">Suallar <span class="muted" style="font-size:1rem;font-family:var(--sans)">(' + d.total + ')</span></h1>' +
+    '<div class="toolbar"><select data-change="q-filter" id="qf-grade" aria-label="Sinif filtri">' + gOpts + '</select>' +
+    '<input class="grow" type="text" id="qf-search" placeholder="Sualda axtar…" value="' + esc(Q.search) + '" aria-label="Axtarış">' +
+    '<button class="btn sm" data-act="q-search">Axtar</button></div>' +
+    '<div class="toolbar"><button class="btn sm" data-act="q-new">+ Yeni sual</button><button class="btn sm ghost" data-act="q-import">⬆ JSON yüklə</button>' +
+    '<a class="btn sm ghost" href="/api/admin/export' + (Q.grade ? '?grade=' + Q.grade : '') + '" download>⬇ JSON endir</a></div>' +
+    '<div class="tbl-wrap"><table class="atbl"><thead><tr><th>Sinif</th><th>Mövzu</th><th>Sual</th><th>Düzgün cavab</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="pager"><button class="btn sm ghost" data-act="q-page" data-v="-1"' + (Q.page <= 1 ? ' disabled' : '') + '>←</button><span class="small">' + Q.page + ' / ' + pages + '</span><button class="btn sm ghost" data-act="q-page" data-v="1"' + (Q.page >= pages ? ' disabled' : '') + '>→</button></div>' +
+    '<dialog id="dlg"></dialog>';
+  var s = $('#qf-search');
+  if (s) s.addEventListener('keydown', function (e) { if (e.key === 'Enter') ACTIONS['q-search'](); });
+}
+ACTIONS['q-filter'] = function (el) { A.q.grade = el.value; A.q.page = 1; loadTab(); };
+ACTIONS['q-search'] = function () { A.q.search = $('#qf-search').value.trim(); A.q.page = 1; loadTab(); };
+ACTIONS['q-page'] = function (el) { A.q.page += Number(el.getAttribute('data-v')); loadTab(); };
+
+function optRows(item) {
+  var out = '';
+  for (var i = 0; i < 6; i++) {
+    var val = item && item.options[i] ? item.options[i] : '';
+    var checked = item ? item.correct === i : i === 0;
+    out += '<div class="optrow"><input type="radio" name="correct" value="' + i + '" ' + (checked ? 'checked' : '') + ' aria-label="' + (i + 1) + '-ci variant düzgündür">' +
+      '<input type="text" name="opt' + i + '" value="' + esc(val) + '" placeholder="' + (i + 1) + '-ci variant' + (i >= 4 ? ' (könüllü)' : '') + '" maxlength="300"></div>';
+  }
+  return out;
+}
+function openQuestionForm(item) {
+  A.editing = item ? item.id : null;
+  var dlg = $('#dlg');
+  var gOpts = [5, 6, 7, 8, 9, 10, 11].map(function (g) {
+    var sel = item ? item.grade === g : (A.q.grade ? Number(A.q.grade) === g : g === 7);
+    return '<option value="' + g + '"' + (sel ? ' selected' : '') + '>' + gradeName(g) + '</option>';
+  }).join('');
+  dlg.innerHTML = '<form class="dlg-in" data-submit="q-save"><h2 style="margin-top:0">' + (item ? 'Sualı redaktə et' : 'Yeni sual') + '</h2>' +
+    '<div class="row2"><div><label class="fl" for="e-grade">Sinif</label><select id="e-grade" name="grade">' + gOpts + '</select></div>' +
+    '<div><label class="fl" for="e-topic">Mövzu</label><input type="text" id="e-topic" name="topic" value="' + esc(item ? item.topic : '') + '" maxlength="80" placeholder="məs. Sıxlıq"></div></div>' +
+    '<label class="fl" for="e-q">Sual</label><textarea id="e-q" name="question" required maxlength="1000">' + esc(item ? item.question : '') + '</textarea>' +
+    '<label class="fl">Variantlar <span class="muted small">(düzgün cavabın yanındakı düyməni seçin; boş variantlar nəzərə alınmır)</span></label>' + optRows(item) +
+    '<label class="fl" for="e-exp">İzah (nəticə səhifəsində göstərilir)</label><textarea id="e-exp" name="explanation" maxlength="1500" style="min-height:80px">' + esc(item ? item.explanation : '') + '</textarea>' +
+    '<div id="e-err"></div><div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem"><button type="button" class="btn ghost" data-act="dlg-close">Ləğv et</button><button class="btn" type="submit">Yadda saxla</button></div></form>';
+  dlg.showModal();
+}
+ACTIONS['q-new'] = function () { openQuestionForm(null); };
+ACTIONS['q-edit'] = function (el) {
+  var id = Number(el.getAttribute('data-v'));
+  var item = A.q.data.items.filter(function (x) { return x.id === id; })[0];
+  if (item) openQuestionForm(item);
+};
+ACTIONS['dlg-close'] = function () { var d = $('#dlg'); if (d) d.close(); };
+ACTIONS['q-save'] = async function (form) {
+  var f = form.elements;
+  var options = [];
+  for (var i = 0; i < 6; i++) options.push(f['opt' + i].value);
+  var payload = {
+    grade: Number(f.grade.value), topic: f.topic.value, question: f.question.value,
+    options: options, correct: Number(form.querySelector('input[name=correct]:checked').value), explanation: f.explanation.value
+  };
+  try {
+    if (A.editing) await api('/api/admin/questions/' + A.editing, { method: 'PUT', body: payload });
+    else await api('/api/admin/questions', { method: 'POST', body: payload });
+    $('#dlg').close();
+    toast('Sual yadda saxlanıldı.', 'ok');
+    META = null;
+    loadTab();
+  } catch (e) {
+    if (!authFail(e)) $('#e-err').innerHTML = '<div class="alert err">' + esc(e.message) + '</div>';
+  }
+};
+ACTIONS['q-del'] = async function (el) {
+  if (!confirm('Bu sualı silmək istəyirsiniz?')) return;
+  try {
+    await api('/api/admin/questions/' + el.getAttribute('data-v'), { method: 'DELETE' });
+    toast('Sual silindi.', 'ok'); META = null; loadTab();
+  } catch (e) { if (!authFail(e)) toast(e.message, 'err'); }
+};
+ACTIONS['q-import'] = function () {
+  var dlg = $('#dlg');
+  var gOpts = [5, 6, 7, 8, 9, 10, 11].map(function (g) { return '<option value="' + g + '"' + (g === 7 ? ' selected' : '') + '>' + gradeName(g) + '</option>'; }).join('');
+  dlg.innerHTML = '<form class="dlg-in" data-submit="q-import-go"><h2 style="margin-top:0">JSON faylından sual yüklə</h2>' +
+    '<p class="small muted">Köhnə formatdakı fayllar (<code class="k">sinif7_fizika.json</code>) birbaşa qəbul olunur: hər sualda <code class="k">question</code>, <code class="k">options</code> və <code class="k">correctAnswer</code> olmalıdır. İstəyə görə <code class="k">topic</code>, <code class="k">explanation</code> və <code class="k">grade</code> da yaza bilərsiniz.</p>' +
+    '<label class="fl" for="i-grade">Faylda sinif göstərilməyibsə, bu sinfə yazılsın</label><select id="i-grade" name="grade">' + gOpts + '</select>' +
+    '<label class="fl" for="i-file">JSON faylı</label><input type="file" id="i-file" accept=".json,application/json">' +
+    '<label class="fl" for="i-text">…və ya JSON mətnini bura yapışdırın</label><textarea id="i-text" placeholder=\'[{"question":"...","options":["a","b","c","d"],"correctAnswer":"a"}]\'></textarea>' +
+    '<label class="switch" style="margin-top:.8rem"><input type="checkbox" name="replace"> Seçilmiş sinfin mövcud suallarını əvvəlcə sil</label>' +
+    '<div id="i-err"></div><div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem"><button type="button" class="btn ghost" data-act="dlg-close">Ləğv et</button><button class="btn" type="submit">Yüklə</button></div></form>';
+  dlg.showModal();
+};
+ACTIONS['q-import-go'] = async function (form) {
+  var err = $('#i-err');
+  err.innerHTML = '';
+  try {
+    var file = $('#i-file').files[0];
+    var text = file ? await file.text() : $('#i-text').value;
+    if (!text.trim()) throw new Error('Fayl seçin və ya JSON mətni yapışdırın.');
+    var data;
+    try { data = JSON.parse(text); } catch (e) { throw new Error('JSON formatı səhvdir: ' + e.message); }
+    var items = Array.isArray(data) ? data : (data.questions || data.items);
+    if (!Array.isArray(items)) throw new Error('JSON-da sualların siyahısı tapılmadı.');
+    var replace = form.elements.replace.checked;
+    if (replace && !confirm('Seçilmiş sinfin bütün mövcud sualları silinəcək. Davam edək?')) return;
+    var r = await api('/api/admin/import', { method: 'POST', body: { grade: Number(form.elements.grade.value), items: items, replace: replace } });
+    $('#dlg').close();
+    toast(r.imported + ' sual yükləndi' + (r.skipped ? ', ' + r.skipped + ' sual keçildi' : '') + '.', 'ok');
+    if (r.errors && r.errors.length) alert('Keçilən suallar:\n' + r.errors.join('\n'));
+    META = null; loadTab();
+  } catch (e) {
+    if (!authFail(e)) err.innerHTML = '<div class="alert err">' + esc(e.message) + '</div>';
+  }
+};
+
+/* ── Reklam ── */
+async function tabAds(body) {
+  var s = (await api('/api/admin/settings')).settings; A.settings = s;
+  body.innerHTML = '<h1 style="font-size:1.8rem">Reklam (Google AdSense)</h1>' +
+    '<p class="lead" style="font-size:1rem">Burada daxil etdiyiniz məlumatlar bütün ziyarətçilərə təsir edir. AdSense kodu və <code class="k">ads.txt</code> avtomatik yaradılır.</p>' +
+    '<form class="card" data-submit="save-ads">' +
+    '<label class="switch"><input type="checkbox" name="ads_enabled"' + (s.ads_enabled !== '0' ? ' checked' : '') + '> Reklamlar aktivdir</label>' +
+    '<label class="fl" for="a-client">AdSense naşir ID-si</label><input type="text" id="a-client" name="adsense_client" value="' + esc(s.adsense_client) + '" placeholder="ca-pub-1234567890123456">' +
+    '<p class="small muted" style="margin:.3rem 0 0">AdSense → Hesab → Hesab məlumatları bölməsində tapılır. Yalnız ID yazıldıqda belə, saytın <code class="k">&lt;head&gt;</code> hissəsinə AdSense skripti əlavə olunur və Google «Avtomatik reklamlar» göstərə bilər.</p>' +
+    '<h3 style="margin-top:1.6rem">Əl ilə reklam blokları (könüllü)</h3><p class="small muted">AdSense → Reklamlar → Reklam vahidlərinə görə → «Display» reklam vahidi yaradın və yalnız <b>data-ad-slot</b> rəqəmini bura yazın. Boş qalan blok saytda göstərilmir.</p>' +
+    '<div class="row2"><div><label class="fl" for="a-top">Yuxarı blok</label><input type="text" id="a-top" name="slot_top" value="' + esc(s.slot_top) + '" placeholder="məs. 1234567890" inputmode="numeric"><p class="small muted" style="margin:.2rem 0 0">Ana səhifədə sinif kartlarından sonra, test seçimi səhifəsində.</p></div>' +
+    '<div><label class="fl" for="a-content">Məqalə daxili blok</label><input type="text" id="a-content" name="slot_content" value="' + esc(s.slot_content) + '" inputmode="numeric"><p class="small muted" style="margin:.2rem 0 0">Məqalənin 2-ci hissəsindən sonra, düsturlar və nəticə səhifələrində.</p></div></div>' +
+    '<div class="row2"><div><label class="fl" for="a-side">Yan panel bloku</label><input type="text" id="a-side" name="slot_sidebar" value="' + esc(s.slot_sidebar) + '" inputmode="numeric"><p class="small muted" style="margin:.2rem 0 0">Kompüterdə sağ sütunun yuxarısında, telefonda məzmunun altında.</p></div>' +
+    '<div><label class="fl" for="a-bottom">Aşağı blok</label><input type="text" id="a-bottom" name="slot_bottom" value="' + esc(s.slot_bottom) + '" inputmode="numeric"><p class="small muted" style="margin:.2rem 0 0">Səhifələrin sonunda.</p></div></div>' +
+    '<div id="s-status"></div><p style="margin:1.4rem 0 0"><button class="btn" type="submit">Yadda saxla</button></p></form>' +
+    '<div class="card" style="margin-top:1.2rem"><h3>Reklam yerləşdirmə qaydaları</h3><ul class="small" style="padding-left:1.2rem;margin:0">' +
+    '<li>Reklamlar test sualları cavablandırılan zaman göstərilmir – şagird təsadüfən klikləməsin.</li>' +
+    '<li>Reklamlar «Reklam» etiketi ilə məzmundan ayrılır və düymələrə yaxın qoyulmur.</li>' +
+    '<li>Admin səhifəsində və məzmunu olmayan səhifələrdə reklam göstərilmir.</li>' +
+    '<li>Öz reklamlarınıza heç vaxt klik etməyin və başqalarından klik istəməyin – bu, hesabın bloklanmasına səbəb olur.</li></ul>' +
+    '<p class="small" style="margin:1rem 0 .3rem"><b>Cari ads.txt:</b></p><pre style="background:#eef1f5;padding:.7rem 1rem;border-radius:8px;overflow:auto;font-size:.85rem;margin:0">' +
+    (s.adsense_client ? 'google.com, ' + esc(s.adsense_client.replace('ca-', '')) + ', DIRECT, f08c47fec0942fa0' : 'ID daxil edildikdən sonra burada görünəcək') + '</pre></div>';
+}
+
+async function saveSettingsFrom(form, statusId) {
+  var data = {};
+  $$('input,select,textarea', form).forEach(function (el) {
+    if (!el.name) return;
+    data[el.name] = el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value.trim();
+  });
+  var st = $(statusId);
+  try {
+    var r = await api('/api/admin/settings', { method: 'PUT', body: data });
+    A.settings = r.settings;
+    st.innerHTML = '<div class="alert ok">Yadda saxlanıldı. Dəyişikliklər saytda dərhal aktivdir.</div>';
+    // Cari səhifənin konfiqurasiyasını da yeniləyək
+    CFG.siteName = r.settings.site_name; CFG.contactEmail = r.settings.contact_email;
+    brand();
+  } catch (e) {
+    if (!authFail(e)) st.innerHTML = '<div class="alert err">' + esc(e.message) + '</div>';
+  }
+}
+ACTIONS['save-ads'] = function (form) { return saveSettingsFrom(form, '#s-status'); };
+ACTIONS['save-site'] = function (form) { return saveSettingsFrom(form, '#s-status'); };
+
+/* ── Mesajlar ── */
+async function tabMessages(body) {
+  var d = await api('/api/admin/messages');
+  A.stats = A.stats || {}; A.stats.messages = d.items.length;
+  body.innerHTML = '<h1 style="font-size:1.8rem">Mesajlar <span class="muted" style="font-size:1rem;font-family:var(--sans)">(' + d.items.length + ')</span></h1>' +
+    (d.items.length ? d.items.map(function (m) {
+      return '<div class="msg"><div class="h"><span><b>' + esc(m.name) + '</b> · <a href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a></span><span>' + esc(fmtDate(m.createdAt)) + '</span></div><p>' + esc(m.message) + '</p>' +
+        '<a class="btn sm ghost" href="mailto:' + esc(m.email) + '?subject=' + encodeURIComponent('Cavab: ' + CFG.siteName) + '">Cavab yaz</a> <button class="btn sm danger" data-act="msg-del" data-v="' + m.id + '">Sil</button></div>';
+    }).join('') : '<p class="muted">Hələlik mesaj yoxdur.</p>');
+}
+ACTIONS['msg-del'] = async function (el) {
+  if (!confirm('Mesaj silinsin?')) return;
+  try { await api('/api/admin/messages?id=' + el.getAttribute('data-v'), { method: 'DELETE' }); loadTab(); }
+  catch (e) { if (!authFail(e)) toast(e.message, 'err'); }
+};
+
+/* ── Ayarlar ── */
+async function tabSettings(body) {
+  var s = (await api('/api/admin/settings')).settings; A.settings = s;
+  body.innerHTML = '<h1 style="font-size:1.8rem">Ayarlar</h1>' +
+    '<form class="card" data-submit="save-site"><h3>Sayt məlumatları</h3>' +
+    '<label class="fl" for="s-name">Sayt adı</label><input type="text" id="s-name" name="site_name" value="' + esc(s.site_name) + '" maxlength="40" required>' +
+    '<label class="fl" for="s-mail">Əlaqə e-poçtu</label><input type="email" id="s-mail" name="contact_email" value="' + esc(s.contact_email) + '" placeholder="info@sizin-sayt.az">' +
+    '<p class="small muted" style="margin:.3rem 0 0">AdSense baxışı zamanı saytda real əlaqə məlumatının olması müsbət sayılır. E-poçt «Əlaqə» və «Məxfilik siyasəti» səhifələrində göstərilir.</p>' +
+    '<div id="s-status"></div><p style="margin:1.2rem 0 0"><button class="btn" type="submit">Yadda saxla</button></p></form>' +
+    '<form class="card" style="margin-top:1.2rem" data-submit="save-pw"><h3>Parolu dəyiş</h3>' +
+    (A.defaultPw ? '<div class="alert warn">Hazırda standart paroldan istifadə edirsiniz. Mütləq dəyişdirin.</div>' : '') +
+    '<label class="fl" for="p-cur">Cari parol</label><input type="password" id="p-cur" name="current" autocomplete="current-password" required>' +
+    '<label class="fl" for="p-new">Yeni parol (ən azı 8 simvol)</label><input type="password" id="p-new" name="next" autocomplete="new-password" minlength="8" required>' +
+    '<div id="p-status"></div><p style="margin:1.2rem 0 0"><button class="btn" type="submit">Parolu dəyiş</button></p></form>';
+}
+ACTIONS['save-pw'] = async function (form) {
+  var st = $('#p-status');
+  try {
+    await api('/api/admin/password', { method: 'POST', body: { current: form.elements.current.value, next: form.elements.next.value } });
+    A.defaultPw = false;
+    form.reset();
+    st.innerHTML = '<div class="alert ok">Parol dəyişdirildi.</div>';
+  } catch (e) {
+    if (!authFail(e)) st.innerHTML = '<div class="alert err">' + esc(e.message) + '</div>';
+  }
+};
+
+/* ───────────── Başlanğıc ───────────── */
+function brand() {
+  $('#brandName').textContent = CFG.siteName;
+  $('#footName').textContent = CFG.siteName;
+  $('#copyName').textContent = CFG.siteName;
+}
+brand();
+$('#yr').textContent = new Date().getFullYear();
+
+var cookieBox = $('#cookie');
+try {
+  if (!localStorage.getItem('ft_cookie_ok')) cookieBox.style.display = 'block';
+} catch (e) { /* localStorage əlçatan deyil */ }
+$('#cookieOk').addEventListener('click', function () {
+  try { localStorage.setItem('ft_cookie_ok', '1'); } catch (e) { /* ignore */ }
+  cookieBox.style.display = 'none';
+});
+
+render();
+})();
+</script>
 </body>
 </html>
